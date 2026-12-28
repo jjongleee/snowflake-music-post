@@ -1457,6 +1457,14 @@ textarea.field-input{height:auto;min-height:112px;padding:10px 14px;line-height:
     for (var i = 0; i < STAMP_ORDER.length; i++) { if (stampComplete(STAMP_ORDER[i])) return true; }
     return false;
   }
+  function anyStampStarted() {
+    if (!state || !state.act3) return false;
+    for (var i = 0; i < STAMP_ORDER.length; i++) {
+      var st = state.act3.stamps[STAMP_ORDER[i]];
+      if (st && st.notes.length > 0) return true;
+    }
+    return false;
+  }
   function repHasNotes() {
     if (!state || !state.act3.rep) return false;
     var st = state.act3.stamps[state.act3.rep];
@@ -1502,7 +1510,7 @@ textarea.field-input{height:auto;min-height:112px;padding:10px 14px;line-height:
       act2Done = (act2 === act2Max);
     }
 
-    var act3Done = anyStampComplete();
+    var act3Done = anyStampStarted();
     var act3Score = act3Done ? 10 : 0;
 
     var act4 = 0, act4Max = 9, act4Done = false;
@@ -1916,10 +1924,10 @@ textarea.field-input{height:auto;min-height:112px;padding:10px 14px;line-height:
     var def = STAMP_DEFS[key];
     var st = state.act3.stamps[key];
     var target = def.targets[state.level];
-    if (stampComplete(key)) return '🎉 우표 완성! 순서와 높이가 보기와 똑같아요.';
+    if (stampComplete(key)) return '🎉 음높이까지 완벽한 우표 완성! (+10점 완료)';
     if (!st.notes.length) return '아직 우표가 비어 있어요. 오선지를 눌러 ' + def.noteLabel + ' ' + target.length + '개를 찍어 보세요.';
     var extra = st.last ? (' · 방금 찍은 음: ' + koOfStep(st.last.step) + ' (' + describeStep(def.clef, st.last.step) + ')') : '';
-    return '음표를 ' + st.notes.length + '개 찍었어요. (필요한 음표 ' + target.length + '개)' + extra;
+    return '나만의 우표 꾸미기 완료(+10점)! 음표 ' + st.notes.length + '개 찍었어요 (보기: ' + target.length + '개 — 음높이도 맞춰 보면 더 좋아요!)' + extra;
   }
 
   function repLabelText() {
