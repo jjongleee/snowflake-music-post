@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8F1">
+<meta name="description" content="안토음악학원 겨울 특강 「눈꽃 음악 우체국」 모바일 웹 특강 앱">
+<title>눈꽃 음악 우체국 · SNOWFLAKE MUSIC POST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   눈꽃 음악 우체국 — SNOWFLAKE MUSIC POST (ANTO MUSIC ACADEMY)
+   팔레트: 아이보리 #FBF8F1 / 크림 #F3ECE0 / 딥네이비 #263B4D / 더스티블루 #5B7A8F
+           버건디 #8C3B3B / 골드 #B3925A / 소나무그린 #4E6E5D
+   ========================================================================== */
+:root{
+  --ivory:#FBF8F1;
+  --ivory-deep:#F1EADC;
+  --card:#FFFFFF;
+  --cream:#F3ECE0;
+  --paper:#FFFDF8;
+  --navy:#263B4D;
+  --blue:#5B7A8F;
+  --blue-soft:#D6E5EC;
+  --blue-pale:#EAF2F6;
+  --burgundy:#8C3B3B;
+  --burgundy-soft:#F6E4E4;
+  --gold:#B3925A;
+  --gold-soft:#F7EEDC;
+  --pine:#4E6E5D;
+  --pine-soft:#E5EFE9;
+  --ink:#22313F;
+  --muted:#6C7A87;
+  --line:#E4D9C8;
+  --line-strong:#D5C6AE;
+  --ok:#3E7A5A;
+  --bad:#B54747;
+  --shadow:0 6px 20px rgba(38,59,77,.08);
+  --shadow-sm:0 2px 8px rgba(38,59,77,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Noto Sans KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color:var(--ink);
+  background:var(--ivory-deep);
+  background-image:radial-gradient(circle at 12% 8%, rgba(214,229,236,.55), transparent 34%),radial-gradient(circle at 88% 92%, rgba(243,236,224,.9), transparent 40%);
+  line-height:1.55;
+  font-size:15px;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+.app{
+  position:relative;
+  width:100%;
+  max-width:520px;
+  margin:0 auto;
+  background:var(--ivory);
+  min-height:100dvh;
+  box-shadow:0 0 46px rgba(38,59,77,.10);
+  overflow-x:clip;
+}
+@media (min-width:560px){
+  .app{margin-top:14px;margin-bottom:14px;min-height:calc(100dvh - 28px);border-radius:26px}
+}
+
+/* ---------- 내리는 눈송이 ---------- */
+.snow-layer{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden;display:none}
+body.snow-on .snow-layer{display:block}
+.snow-layer i{
+  position:absolute;top:-28px;left:0;
+  color:#9FC1D3;font-style:normal;line-height:1;
+  animation-name:snowfall;animation-timing-function:linear;animation-iteration-count:infinite;
+  text-shadow:0 0 6px rgba(255,255,255,.9);
+  will-change:transform;
+}
+@keyframes snowfall{
+  0%{transform:translate3d(0,-6vh,0) rotate(0deg)}
+  100%{transform:translate3d(var(--drift,20px),108vh,0) rotate(340deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .snow-layer{display:none !important}
+  .mission-chip,.stamp-tab,.btn{transition:none !important}
+}
+
+/* ---------- 공통 버튼/입력 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:none;border-radius:14px;font-family:inherit;font-weight:700;font-size:15.5px;
+  cursor:pointer;touch-action:manipulation;text-decoration:none;
+  min-height:48px;padding:0 16px;
+  transition:transform .08s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:active{transform:scale(.975)}
+.btn:disabled{opacity:.55;pointer-events:none}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 4px 0 #16252f}
+.btn-primary:active{box-shadow:0 1px 0 #16252f;transform:translateY(2px)}
+.btn-gold{background:var(--gold);color:#2E2412;box-shadow:0 4px 0 #8A6C35}
+.btn-gold:active{box-shadow:0 1px 0 #8A6C35;transform:translateY(2px)}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line-strong)}
+.btn-soft{background:var(--cream);color:var(--navy)}
+.btn-block{width:100%;display:flex}
+.field{display:block;margin-bottom:12px}
+.field-label{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin:0 0 6px 2px;letter-spacing:.02em}
+.field-input{
+  width:100%;height:50px;border:1.5px solid var(--line-strong);border-radius:14px;
+  padding:0 14px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--paper);
+  outline:none;transition:border-color .15s, box-shadow .15s;
+}
+.field-input::placeholder{color:#B3A894;font-weight:500}
+.field-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,122,143,.18)}
+
+/* ---------- 표지 화면 (Cover) ---------- */
+.screen{position:relative}
+.cover{position:relative;z-index:2;padding:12px 12px 30px}
+.cover-frame{
+  border:1.5px solid #E3D7C2;border-radius:18px;
+  padding:18px 14px 16px;
+  background:linear-gradient(#FFFDF8, #FBF8F1);
+  box-shadow:var(--shadow);
+}
+.cover-top{
+  display:flex;align-items:center;gap:10px;justify-content:center;
+  color:var(--blue);font-weight:700;letter-spacing:.2em;font-size:10.5px;white-space:nowrap;
+}
+.cover-top::before,.cover-top::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#C9B48F)}
+.cover-top::after{background:linear-gradient(90deg,#C9B48F,transparent)}
+.cover-title{
+  font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;
+  font-size:46px;line-height:1.06;text-align:center;color:var(--navy);
+  margin:14px 0 4px;letter-spacing:.02em;
+}
+.cover-illu{margin:2px -6px 12px}
+.cover-illu svg{display:block;width:100%;height:auto}
+.cover-card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:15px 14px 14px;box-shadow:var(--shadow-sm);
+}
+.level-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0 15px}
+.level-card{
+  position:relative;border:2px solid var(--line);border-radius:16px;
+  padding:11px 10px 11px;text-align:left;background:var(--paper);
+  cursor:pointer;font-family:inherit;transition:.15s;display:flex;flex-direction:column;gap:5px;
+  touch-action:manipulation;
+}
+.level-card .lv-tag{font-family:'Jua','Noto Sans KR',sans-serif;font-size:25px;letter-spacing:.04em;color:var(--blue);line-height:1}
+.level-card.hard .lv-tag{color:var(--burgundy)}
+.lv-desc{font-size:11.5px;line-height:1.45;color:var(--muted);font-weight:600}
+.level-card[data-level="EASY"].selected{border-color:var(--blue);background:var(--blue-pale);box-shadow:0 0 0 3px rgba(91,122,143,.16)}
+.level-card[data-level="HARD"].selected{border-color:var(--burgundy);background:var(--burgundy-soft);box-shadow:0 0 0 3px rgba(140,59,59,.13)}
+.level-card .lv-check{
+  position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;
+  background:#fff;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;color:transparent;line-height:1;
+}
+.level-card.selected .lv-check{background:var(--blue);border-color:var(--blue);color:#fff}
+.level-card.hard.selected .lv-check{background:var(--burgundy);border-color:var(--burgundy)}
+.btn-start{
+  width:100%;height:56px;font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;
+  font-size:21px;background:var(--navy);color:#fff;border-radius:16px;border:none;
+  box-shadow:0 5px 0 #16252f;letter-spacing:.03em;cursor:pointer;touch-action:manipulation;
+  transition:transform .08s ease, box-shadow .12s ease;
+}
+.btn-start:active{transform:translateY(3px);box-shadow:0 2px 0 #16252f}
+.cover-err{margin:9px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:var(--bad)}
+.cover-bottom{text-align:center;margin-top:14px;color:var(--blue);font-weight:700;letter-spacing:.22em;font-size:10.5px}
+.cover-note{text-align:center;margin:10px 2px 0;font-size:11px;color:var(--muted);font-weight:500;line-height:1.5}
+
+/* ---------- 앱 화면 ---------- */
+.app-screen{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(251,248,241,.95);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid #E7DCC9;
+  padding:8px 12px 5px;
+  box-shadow:0 2px 10px rgba(38,59,77,.06);
+}
+.tb-row1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tb-brand{font-family:'Jua','Noto Sans KR',sans-serif;font-size:15.5px;color:var(--navy);white-space:nowrap;letter-spacing:.01em}
+.tb-student{display:flex;align-items:center;gap:6px;min-width:0}
+#tbName{font-weight:700;font-size:13px;color:var(--navy);max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv-badge{
+  font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:.05em;
+  background:var(--blue-pale);color:var(--blue);border:1px solid #B9D2DE;white-space:nowrap;
+}
+.lv-badge.hard{background:var(--burgundy-soft);color:var(--burgundy);border-color:#DDB9B9}
+.tb-row2{display:flex;align-items:baseline;justify-content:space-between;margin-top:1px;gap:8px}
+.tb-step{display:flex;align-items:baseline;gap:3px;font-size:12px;color:var(--muted);font-weight:600;min-width:0}
+#tbStepNo{font-family:'Jua','Noto Sans KR',sans-serif;font-size:19px;color:var(--navy);line-height:1}
+.tb-step-name{margin-left:5px;font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-score{font-family:'Jua','Noto Sans KR',sans-serif;font-size:15px;color:var(--burgundy);white-space:nowrap}
+.progress-track{height:7px;border-radius:99px;background:#E9DFCE;margin:5px 0 5px;overflow:hidden}
+.progress-fill{height:100%;width:20%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--burgundy));transition:width .35s ease}
+.stepper{display:flex;gap:4px}
+.step-dot{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  border:none;background:transparent;padding:2px 0 1px;border-radius:10px;
+  cursor:pointer;font-family:inherit;color:var(--muted);touch-action:manipulation;min-width:0;
+}
+.step-dot .dot{
+  width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;background:#fff;border:1.5px solid var(--line-strong);color:var(--muted);
+}
+.step-dot .dot-label{font-size:10px;font-weight:700;line-height:1.1;white-space:nowrap}
+.step-dot.current .dot{background:var(--navy);border-color:var(--navy);color:#fff}
+.step-dot.current{color:var(--navy)}
+.step-dot.done .dot{background:var(--pine);border-color:var(--pine);color:#fff}
+.step-dot.done.current .dot{background:var(--navy);border-color:var(--navy)}
+
+.main{flex:1;padding:14px 14px 22px}
+.activity{animation:actIn .26s ease}
+@keyframes actIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kicker{font-size:10.5px;letter-spacing:.14em;color:var(--blue);font-weight:800}
+.level-hard .kicker{color:var(--burgundy)}
+.act-title{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;font-size:29px;color:var(--navy);margin:1px 0 5px;line-height:1.2;letter-spacing:.01em}
+.act-desc{font-size:13.5px;color:var(--muted);margin:0 0 13px;font-weight:500;line-height:1.55}
+.act-tip{margin-top:4px;font-size:12px;line-height:1.55;color:var(--muted);background:var(--cream);border-radius:12px;padding:9px 11px;font-weight:500}
+.act-tip b{color:var(--navy);font-weight:800}
+.result-banner{margin-top:10px;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.55;text-align:center}
+.result-banner.ok{background:var(--pine-soft);border:1px solid #C3DBCE;color:#2F5A44}
+.result-banner.bad{background:#FCF0EA;border:1px solid #EFD0C2;color:#8A3E2E}
+.result-banner .hint-small{display:block;font-size:11.5px;font-weight:600;color:#8A6247;margin-top:4px;line-height:1.55}
+.act-actions{display:flex;gap:9px;margin-top:4px}
+.act-actions .btn{flex:1}
+.act-actions.two .btn:first-child{flex:0 0 34%}
+
+.bottombar{
+  position:sticky;bottom:0;z-index:25;display:flex;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, rgba(251,248,241,.99) 72%, rgba(251,248,241,0));
+}
+.bottombar .btn{flex:1;min-height:50px}
+#btnPrev{flex:0 0 32%}
+#btnNext{font-size:15px}
+
+/* ---------- Activity 01 ---------- */
+.decode{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:13px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.decode-toggle{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:var(--cream);border:none;padding:11px 14px;font-family:inherit;font-size:14px;font-weight:800;
+  color:var(--navy);cursor:pointer;touch-action:manipulation;
+}
+.level-hard .decode-toggle{color:var(--burgundy)}
+.decode-state{font-size:11.5px;color:var(--muted);font-weight:700}
+.decode-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:8px;background:#fff}
+.dec-cell{text-align:center;border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.dec-ko{display:block;background:var(--navy);color:#fff;font-family:'Jua','Noto Sans KR',sans-serif;font-size:17px;line-height:1.5;padding:1px 0 4px}
+.level-hard .dec-ko{background:var(--burgundy)}
+.dec-num{display:block;background:var(--paper);font-size:16px;font-weight:800;color:var(--ink);padding:3px 0 2px}
+.mail-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:9px 9px 11px;margin-bottom:13px;box-shadow:var(--shadow-sm)}
+.mail-card.graded-ok{border-color:#B7D3C3;box-shadow:0 0 0 3px rgba(78,110,93,.10)}
+.mail-head{display:flex;justify-content:space-between;align-items:center;padding:0 4px 1px;min-height:22px}
+.mail-label{font-size:13px;font-weight:800;letter-spacing:.13em;color:var(--blue)}
+.level-hard .mail-label{color:var(--burgundy)}
+.mail-done{font-size:11.5px;font-weight:800;color:var(--pine);background:var(--pine-soft);border-radius:99px;padding:2px 9px}
+.staff-wrap{background:#fff;border-radius:10px}
+.staff-svg{display:block;width:100%;height:auto}
+.note-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:1px 2.222% 0 16.111%}
+.note-btn{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:transparent;padding:0;font-family:inherit;cursor:pointer;touch-action:manipulation;min-width:0}
+.ko-box{
+  width:100%;max-width:56px;height:34px;display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--line-strong);border-radius:9px;background:var(--paper);
+  font-family:'Jua','Noto Sans KR',sans-serif;font-size:17px;color:#BFB29C;line-height:1;
+}
+.note-btn.filled .ko-box{color:var(--navy);border-color:#B4CDDB;background:#F3FAFD}
+.level-hard .note-btn.filled .ko-box{color:var(--burgundy);border-color:#DFC0C0;background:#FDF5F5}
+.num-box{
+  width:100%;max-width:56px;height:22px;display:flex;align-items:center;justify-content:center;
+  border-radius:7px;background:var(--cream);font-size:12px;font-weight:800;color:#B3A894;
+}
+.note-btn.filled .num-box{color:var(--ink);background:#FBF4E6}
+.note-btn.ok .ko-box{border-color:var(--ok);background:var(--pine-soft);color:var(--pine)}
+.note-btn.ok .num-box{background:var(--pine-soft);color:var(--pine)}
+.note-btn.bad .ko-box{border-color:var(--bad);background:#FBEAEA;color:var(--bad)}
+.note-btn.bad .num-box{background:#F6DCDC;color:var(--bad)}
+.mail-actions{display:flex;gap:8px;margin-top:9px;padding:0 2px}
+.mail-actions .btn{flex:1;min-height:44px;font-size:14.5px;border-radius:12px;padding:0 10px}
+.mail-actions .btn-ghost{flex:0 0 34%}
+.mail-result{margin:9px 2px 0;border-radius:12px;padding:9px 11px;font-size:13px;font-weight:600;line-height:1.5}
+.mail-result.ok{background:var(--pine-soft);color:#2F5A44;border:1px solid #C3DBCE;text-align:center;font-weight:700}
+.mail-result.bad{background:#FCF0EA;color:#8A3E2E;border:1px solid #EFD0C2}
+.mail-result .hint-list{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-weight:500;font-size:12.5px;color:#7A4A3B}
+.mail-result strong{font-weight:800}
+
+/* ---------- 계이름 선택 패드 (바텀시트) ---------- */
+.sheet-overlay{position:fixed;inset:0;z-index:80;background:rgba(22,37,48,.46);display:flex;align-items:flex-end;justify-content:center}
+.sheet{
+  width:100%;max-width:520px;background:var(--ivory);
+  border-radius:24px 24px 0 0;padding:9px 16px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 30px rgba(0,0,0,.2);animation:sheetUp .22s ease;
+}
+@keyframes sheetUp{from{transform:translateY(34px);opacity:.5}to{transform:none;opacity:1}}
+.sheet-handle{width:42px;height:4px;border-radius:99px;background:#D8CCB8;margin:0 auto 10px}
+.sheet h3{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;font-size:21px;color:var(--navy);margin:0 0 2px;text-align:center}
+.sheet p{margin:0 0 12px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:600}
+.pad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.pad-btn{
+  height:58px;border-radius:14px;border:2px solid var(--line);background:#fff;
+  font-family:'Jua','Noto Sans KR',sans-serif;font-size:22px;color:var(--navy);
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.02;
+  touch-action:manipulation;padding:0;
+}
+.pad-btn small{font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.pad-btn.selected{border-color:var(--navy);background:var(--blue-pale)}
+.sheet-overlay.level-hard .pad-btn.selected{border-color:var(--burgundy);background:var(--burgundy-soft)}
+
+/* ---------- Activity 02 ---------- */
+.rule-card{background:linear-gradient(#FFFDF8,#FBF5E8);border:1px solid var(--line);border-radius:16px;padding:11px 10px;margin-bottom:13px;box-shadow:var(--shadow-sm)}
+.rule-title{text-align:center;font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.02em;margin-bottom:8px}
+.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center}
+.rule-tag{display:block;border-radius:10px;padding:7px 2px;color:#fff;font-weight:800;font-size:13px}
+.rule-item:nth-child(1) .rule-tag{background:#48627A}
+.rule-item:nth-child(2) .rule-tag{background:var(--gold)}
+.rule-item:nth-child(3) .rule-tag{background:var(--burgundy)}
+.rule-beats{display:block;margin-top:3px;font-weight:800;font-size:13px}
+.rule-item:nth-child(1) .rule-beats{color:#48627A}
+.rule-item:nth-child(2) .rule-beats{color:#8A6C35}
+.rule-item:nth-child(3) .rule-beats{color:var(--burgundy)}
+.sort-box{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:11px 11px 12px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.sort-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.sort-no{font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.08em}
+.sort-state{font-size:12px;font-weight:800}
+.sort-main{display:flex;gap:9px;align-items:center}
+.sort-icon{flex:0 0 58px;height:82px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.sort-fields{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+.sel-field{display:flex;align-items:center;gap:5px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:3px 5px 3px 8px;min-width:0}
+.sel-field span{font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.sel-field select{
+  flex:1;min-width:0;height:36px;border:none;border-radius:8px;background:#fff;
+  font-family:inherit;font-size:16px;font-weight:700;color:var(--navy);
+  padding:0 18px 0 5px;appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235B7A8F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 5px center;background-size:10px 6px;
+  outline:none;
+}
+.sel-field select:focus{box-shadow:0 0 0 2px rgba(91,122,143,.25)}
+.sel-field.ok{background:var(--pine-soft);border-color:#B7D3C3}
+.sel-field.bad{background:#FBEAEA;border-color:#E3B9B9}
+.sel-field.bad select{color:var(--bad)}
+.sel-field.ok select{color:var(--pine)}
+.sel-row{display:flex;gap:7px}
+.sel-row .sel-field{flex:1}
+@media (max-width:359px){ .sel-row{flex-direction:column} }
+.sel-field select option{font-size:16px}
+.sort-answer{margin-top:8px;background:var(--cream);border-radius:10px;padding:7px 10px;font-size:12px;color:#6B5A45;font-weight:600;line-height:1.5}
+.sort-answer b{color:var(--navy);font-weight:800}
+
+/* ---------- Activity 03 ---------- */
+.stamp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:15px}
+.stamp-tab{
+  position:relative;border:2px solid var(--line);background:#fff;border-radius:14px;
+  padding:8px 3px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--navy);
+  line-height:1.3;cursor:pointer;touch-action:manipulation;
+}
+.stamp-tab small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:2px}
+.stamp-tab.active[data-stamp="general"]{border-color:var(--blue);background:var(--blue-pale)}
+.stamp-tab.active[data-stamp="register"]{border-color:var(--gold);background:var(--gold-soft)}
+.stamp-tab.active[data-stamp="express"]{border-color:var(--burgundy);background:var(--burgundy-soft)}
+.stamp-tab .tab-check{
+  position:absolute;top:-8px;right:-4px;width:20px;height:20px;border-radius:50%;
+  background:var(--pine);color:#fff;font-size:11px;display:none;align-items:center;justify-content:center;
+  border:2px solid #fff;line-height:1;
+}
+.stamp-tab.complete .tab-check{display:flex}
+.ref-box{background:var(--cream);border-radius:13px;padding:7px 7px 5px;margin-bottom:9px}
+.ref-title{font-size:11.5px;font-weight:800;color:var(--muted);text-align:center;margin-bottom:1px;letter-spacing:.04em}
+.hard-notes{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:2px 3px 5px}
+.hard-note{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border-radius:10px;padding:7px 5px;font-family:'Jua','Noto Sans KR',sans-serif;font-size:19px;color:var(--navy);min-width:0}
+.hard-note .n{width:19px;height:19px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.level-hard .hard-note .n{background:var(--burgundy)}
+.hint-line{font-size:11.5px;color:var(--muted);text-align:center;margin:1px 0 8px;font-weight:600;line-height:1.45}
+.stamp-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:11px;box-shadow:var(--shadow-sm)}
+.stamp-head{display:flex;justify-content:space-between;align-items:center;border-radius:11px;padding:8px 11px;font-weight:800;font-size:14px;color:var(--accent-ink,#fff);background:var(--accent,#5B7A8F);margin-bottom:9px}
+.stamp-head small{font-weight:700;font-size:11.5px;opacity:.95}
+.stamp-holder{border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(38,59,77,.05);line-height:0}
+.stamp-svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.stamp-svg.interactive{cursor:pointer}
+.stamp-status{margin-top:9px;border-radius:12px;padding:8px 11px;font-size:12.5px;font-weight:700;line-height:1.45;background:var(--cream);color:var(--muted);text-align:center}
+.stamp-status.ok{background:var(--pine-soft);color:#2F5A44}
+.tool-group{margin-top:10px}
+.tool-label{font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px;letter-spacing:.02em}
+.swatches{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line-strong);cursor:pointer;padding:0;touch-action:manipulation}
+.swatch.selected{box-shadow:0 0 0 2.5px var(--navy);transform:scale(1.08)}
+.stickers{display:flex;gap:5px;flex-wrap:wrap}
+.sticker-btn{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
+.sticker-btn.selected{border-color:var(--navy);background:var(--blue-pale);box-shadow:0 0 0 2px rgba(38,59,77,.15)}
+.stamp-tools{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.stamp-tools .btn{flex:1;min-height:40px;font-size:12px;padding:0 6px;border-radius:11px;white-space:nowrap}
+.rep-line{margin-top:8px;font-size:11.5px;color:var(--muted);text-align:center;font-weight:600;line-height:1.45}
+
+/* ---------- Activity 04 ---------- */
+.mission-strip{display:flex;align-items:center;justify-content:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 4px;margin-bottom:8px;box-shadow:var(--shadow-sm)}
+.mission-chip{
+  display:flex;align-items:center;gap:4px;border-radius:99px;padding:4px 7px;
+  font-size:11.5px;font-weight:800;background:var(--cream);color:var(--muted);
+  white-space:nowrap;border:1.5px solid transparent;
+}
+.mission-chip .mc-no{width:17px;height:17px;border-radius:50%;background:#fff;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;flex:0 0 auto}
+.mission-chip.k0{color:var(--burgundy)}
+.mission-chip.k1{color:#9A7A3F}
+.mission-chip.k2{color:#3F5D77}
+.mission-chip.active{background:#fff;border-color:currentColor;box-shadow:0 0 0 2px rgba(38,59,77,.06)}
+.mission-chip.done{background:var(--pine-soft);color:var(--pine);border-color:#C3DBCE}
+.mission-arrow{color:var(--line-strong);font-size:11px;font-weight:800}
+.mission-now{text-align:center;font-size:12.5px;font-weight:700;color:var(--navy);margin:0 2px 9px;line-height:1.45}
+.map-board{position:relative;border-radius:20px;overflow:hidden;background:#DCEAF0;padding:14px 7px 10px;border:1px solid #C9DCE5;box-shadow:var(--shadow-sm)}
+.map-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map-bg svg{display:block;width:100%;height:100%}
+.shops-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 7px}
+.shop{
+  position:relative;border:1.5px solid #DCCFB8;border-radius:14px;background:rgba(255,252,245,.95);
+  padding:6px 3px 6px;text-align:center;cursor:pointer;font-family:inherit;touch-action:manipulation;
+  display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:0 2px 5px rgba(38,59,77,.08);
+  transition:transform .08s ease, border-color .15s ease;
+}
+.shop:active{transform:scale(.965)}
+.shop.picked{border-color:#B3925A;background:#FFFCF2}
+.shop-icon{width:48px;height:40px;display:block}
+.shop-name{font-size:11.5px;font-weight:800;color:var(--navy);line-height:1.15;white-space:nowrap}
+.shop-zip{font-size:12.5px;font-weight:800;color:var(--ink);background:var(--cream);border-radius:7px;padding:1px 6px;letter-spacing:.05em;min-width:54px;line-height:1.4}
+.shop-badge{
+  position:absolute;top:-9px;right:-5px;width:25px;height:25px;border-radius:50%;
+  background:rgba(255,255,255,.94);border:2px dashed #9FB7C6;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:transparent;z-index:4;
+  line-height:1;
+}
+.shop-badge.filled{border-style:solid;color:#fff}
+.shop-badge.s0{background:var(--burgundy);border-color:var(--burgundy)}
+.shop-badge.s1{background:#B3925A;border-color:#B3925A}
+.shop-badge.s2{background:#3F5D77;border-color:#3F5D77}
+.shop-badge.ok{box-shadow:0 0 0 2.5px #BFE0CC}
+.shop-badge.bad{box-shadow:0 0 0 2.5px #E9B7B7}
+.postoffice{
+  position:relative;z-index:2;margin:11px auto 0;width:max-content;max-width:100%;
+  display:flex;align-items:center;gap:6px;background:var(--burgundy);color:#fff;
+  border-radius:99px;padding:6px 15px;font-weight:800;font-size:12.5px;box-shadow:0 3px 0 #6b2b2b;
+}
+.postoffice small{font-weight:600;opacity:.9;font-size:10.5px}
+.route-layer{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.route-path{fill:none;stroke:#8C3B3B;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:0.1 8;animation:routeDash 1.5s linear infinite}
+@keyframes routeDash{to{stroke-dashoffset:-16.2}}
+.route-start{fill:#8C3B3B;stroke:#fff;stroke-width:2.2}
+.route-text{margin:9px 2px 9px;font-size:13px;font-weight:700;color:var(--navy);text-align:center;line-height:1.5}
+.route-text b{color:var(--burgundy)}
+
+/* ---------- Activity 05 ---------- */
+.letter-form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 12px 2px;box-shadow:var(--shadow-sm);margin-bottom:12px}
+textarea.field-input{height:auto;min-height:112px;padding:10px 14px;line-height:1.6;resize:vertical;display:block}
+.preview-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);border-radius:13px;padding:4px;margin-bottom:12px;gap:4px}
+.preview-tab{border:none;background:transparent;border-radius:10px;height:42px;font-family:inherit;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer;touch-action:manipulation}
+.preview-tab.active{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(38,59,77,.12)}
+.preview-stage{margin-bottom:10px}
+.letter-paper{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px 15px 10px;box-shadow:var(--shadow-sm);overflow:hidden}
+.lp-head{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--gold);font-size:9.5px;letter-spacing:.2em;font-weight:800;margin-bottom:11px}
+.lp-to{font-size:15px;margin-bottom:7px;border-bottom:1.5px solid var(--line-strong);padding-bottom:5px}
+.lp-label{font-weight:800;color:var(--blue);margin-right:7px;font-size:12.5px}
+.lp-name{font-weight:700;color:var(--navy);font-size:15px}
+.lp-body{
+  min-height:138px;font-size:14px;line-height:28px;white-space:pre-wrap;word-break:break-word;
+  color:var(--ink);padding:0 1px;
+  background:repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #EFE5D4 27px, #EFE5D4 28px);
+  background-attachment:local;
+}
+.lp-body .ph{color:#B5A993;font-weight:500}
+.lp-from{text-align:right;margin-top:8px;font-size:14px}
+.lp-foot{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;gap:3px}
+.lp-foot b{font-size:11.5px;letter-spacing:.16em;color:var(--blue)}
+.lp-foot .snowhill{width:100%;height:40px;display:block}
+.env-wrap{border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;border:1px solid var(--line)}
+.env-airmail{padding:10px;background:repeating-linear-gradient(45deg,#8C3B3B 0 10px,#FFFFFF 10px 18px,#5B7A8F 18px 28px,#FFFFFF 28px 36px)}
+.env-inner{background:#FBF4E6;border-radius:6px;padding:11px 11px 8px;display:flex;flex-direction:column;gap:8px;min-height:224px}
+.env-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.env-sender{flex:1;min-width:0}
+.env-label{font-size:10.5px;font-weight:800;color:var(--blue);letter-spacing:.04em;margin-bottom:2px}
+.env-line{font-size:13.5px;font-weight:700;color:var(--navy);border-bottom:1.5px solid #D9C8AB;padding:1px 1px 3px;min-height:24px;overflow-wrap:anywhere}
+.env-sub{font-size:7.5px;letter-spacing:.12em;color:var(--gold);margin-top:4px;font-weight:800}
+.env-stamp{flex:0 0 112px;max-width:112px;line-height:0}
+.env-stamp .stamp-svg{width:100%;height:auto;display:block}
+.env-stamp-ph{
+  border:1.5px dashed #C9B491;border-radius:6px;background:#F6EEDF;color:#B7A17C;
+  font-size:10px;font-weight:700;text-align:center;padding:26px 4px;line-height:1.45;letter-spacing:.02em;
+}
+.env-mid{display:flex;align-items:flex-end;gap:8px}
+.env-postmark{flex:0 0 44px;line-height:0}
+.env-postmark svg{display:block;width:100%;height:auto}
+.env-receiver{flex:1;min-width:0}
+.env-receiver .env-line{font-family:'Jua','Noto Sans KR',sans-serif;font-size:19px;min-height:32px;padding-bottom:2px}
+.env-title{text-align:center;font-size:10px;font-weight:800;color:var(--navy);letter-spacing:.02em;padding-top:5px;border-top:1px dashed #DDCDB2}
+.letter-status{font-size:12px;color:var(--muted);text-align:center;font-weight:600;margin:2px 0 0;line-height:1.5}
+.letter-actions{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.submit-err{background:#FBEAEA;border:1px solid #E3B9B9;color:#8A3E2E;border-radius:12px;padding:9px 11px;font-size:12.5px;font-weight:600;margin:0}
+
+/* ---------- 완료 화면 ---------- */
+.done-screen{position:relative;z-index:2;padding:18px 14px 40px}
+.done-card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:20px 15px 18px;box-shadow:var(--shadow);text-align:center}
+.done-emoji{font-size:42px;line-height:1.1}
+.done-title{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;font-size:34px;color:var(--navy);margin:2px 0 4px;line-height:1.15}
+.done-sub{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.score-ring{position:relative;width:172px;height:172px;margin:0 auto 6px}
+.score-ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.score-ring .ring-bg{fill:none;stroke:#EDE3D2;stroke-width:12}
+.score-ring .ring-fg{fill:none;stroke:var(--burgundy);stroke-width:12;stroke-linecap:round}
+.score-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-center b{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;font-size:46px;color:var(--navy);line-height:1}
+.score-center span{font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
+.break-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;text-align:left}
+.break-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px}
+.break-list .bl-name{font-weight:800;color:var(--navy);display:block}
+.break-list .bl-sub{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:1px;line-height:1.4}
+.break-list .bl-val{font-weight:800;color:var(--ink);white-space:nowrap;font-size:12.5px}
+.break-list .bl-val.done{color:var(--pine)}
+.break-list .bl-val.miss{color:var(--bad)}
+.submit-card{margin-top:13px;border-radius:14px;padding:11px 12px;font-size:12.5px;font-weight:600;line-height:1.55;text-align:left;border:1px solid transparent}
+.submit-card.success{background:var(--pine-soft);border-color:#C3DBCE;color:#2F5A44}
+.submit-card.fail{background:#FCF0EA;border-color:#EFD0C2;color:#8A3E2E}
+.submit-card.local{background:var(--blue-pale);border-color:#C4D9E4;color:#3F5D77}
+.submit-card.sending{background:var(--cream);color:var(--muted)}
+.submit-card .btn{margin-top:8px;min-height:40px;font-size:13px;border-radius:11px}
+.done-actions{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+.done-actions .btn{width:100%}
+.done-foot{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:800;margin-top:16px;text-align:center}
+
+/* ---------- 이미지 미리보기 모달 ---------- */
+.modal-overlay{position:fixed;inset:0;z-index:90;background:rgba(22,37,48,.56);display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{background:var(--ivory);border-radius:20px;max-width:520px;width:100%;max-height:93dvh;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px}
+.modal h3{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;font-size:20px;color:var(--navy);margin:2px 0 0;text-align:center}
+.modal img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#fff}
+.modal .hint{font-size:11.5px;color:var(--muted);text-align:center;font-weight:600;margin:0;line-height:1.5}
+.modal .btn-row{display:flex;gap:8px}
+.modal .btn-row .btn{flex:1;min-height:46px}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:92px;transform:translate(-50%,14px);
+  background:rgba(38,59,77,.95);color:#fff;padding:10px 16px;border-radius:99px;
+  font-size:13px;font-weight:700;z-index:120;opacity:0;pointer-events:none;
+  transition:opacity .22s ease, transform .22s ease;max-width:88vw;text-align:center;line-height:1.4;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body class="snow-on on-cover">
+<div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+<div class="app" id="app">
+
+  <!-- ==================== 표지 화면 (COVER) ==================== -->
+  <section class="screen cover" id="screenCover">
+    <div class="cover-frame">
+      <div class="cover-top">SNOWFLAKE MUSIC POST</div>
+      <h1 class="cover-title">눈꽃 음악<br>우체국</h1>
+
+      <div class="cover-illu" aria-hidden="true">
+        <svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="눈꽃 음악 우체국 건물과 겨울 마을 일러스트">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#BCD7E1"/>
+              <stop offset="1" stop-color="#E9F2F4"/>
+            </linearGradient>
+            <clipPath id="archClip"><path d="M8 292 L8 150 C8 72 84 20 180 20 C276 20 352 72 352 150 L352 292 Z"/></clipPath>
+            <g id="pine">
+              <rect x="-2.5" y="-3" width="5" height="9" fill="#7A5B45"/>
+              <polygon points="0,-46 12,-24 -12,-24" fill="#4E6E5D"/>
+              <polygon points="0,-34 15,-10 -15,-10" fill="#456353"/>
+              <polygon points="0,-22 18,2 -18,2" fill="#3E5949"/>
+              <path d="M0,-46 L7,-35 L-7,-35 Z" fill="#FFFFFF" opacity=".9"/>
+              <path d="M0,-34 L8,-23 L-8,-23 Z" fill="#FFFFFF" opacity=".8"/>
+              <path d="M0,-22 L9,-11 L-9,-11 Z" fill="#FFFFFF" opacity=".75"/>
+            </g>
+            <g id="sf">
+              <line x1="0" y1="-6" x2="0" y2="6"/><line x1="-5.2" y1="-3" x2="5.2" y2="3"/><line x1="-5.2" y1="3" x2="5.2" y2="-3"/>
+              <line x1="-2" y1="-4.8" x2="-3.2" y2="-2.9"/><line x1="2" y1="-4.8" x2="3.2" y2="-2.9"/>
+              <line x1="-2" y1="4.8" x2="-3.2" y2="2.9"/><line x1="2" y1="4.8" x2="3.2" y2="2.9"/>
+            </g>
+            <path id="clefT" d="M21.3 38.7 C21.2 38 21.3 38 21.7 37.6 C27.8 31.9 32.4 24.7 32.4 16 C32.4 11.1 31.1 6.2 28.7 2.8 C27.9 1.6 26.4 0 25.8 0 C25 0 23.2 1.5 22.1 2.7 C17.9 7.4 16.5 14.4 16.5 20.4 C16.5 23.6 17 27.3 17.4 29.6 C17.5 30.3 17.5 30.4 16.8 31 C8.7 37.8 0 45.9 0 57.3 C0 67.2 6.7 76.5 20.6 76.5 C21.9 76.5 23.4 76.4 24.6 76.2 C25.2 76.1 25.3 76 25.4 76.7 C26.1 80.5 26.9 85.4 26.9 88.1 C26.9 96.5 21.3 97.5 17.9 97.5 C14.8 97.5 13.4 96.6 13.4 95.9 C13.4 95.5 13.9 95.3 15.2 94.9 C17 94.4 19 92.9 19 89.6 C19 86.5 17 83.8 13.5 83.8 C9.8 83.8 7.5 86.8 7.5 90.3 C7.5 94 9.7 99.6 18.3 99.6 C22 99.6 29.4 97.8 29.4 88.2 C29.4 85 28.4 79.6 27.8 76.1 C27.7 75.4 27.7 75.5 28.5 75.1 C34.2 72.8 38 68 38 61.6 C38 54.4 32.7 48 24.4 48 C22.9 48 22.9 48 22.7 46.9 L21.3 38.7 Z M26.7 8.8 C28.5 8.8 30 10.3 30 13.4 C30 19.7 24.6 24.8 20.2 28.7 C19.8 29.1 19.6 29 19.4 28.3 C19.2 26.8 19.1 24.9 19.1 23.1 C19.1 14.2 23.2 8.8 26.7 8.8 Z M20.5 47.4 C20.6 48.5 20.6 48.4 19.6 48.7 C14.6 50.4 11.4 54.9 11.4 59.8 C11.4 64.8 14.1 68.5 17.9 69.8 C18.4 70 19.1 70.1 19.4 70.1 C19.9 70.1 20.1 69.8 20.1 69.5 C20.1 69.1 19.7 68.9 19.3 68.8 C16.9 67.8 15.2 65.3 15.2 62.7 C15.2 59.4 17.4 57 20.9 56.1 C21.8 55.8 21.9 55.9 22 56.5 L24.8 73.4 C25 74.1 24.9 74.1 24.1 74.2 C23.1 74.4 22 74.5 20.9 74.5 C10.9 74.5 4.5 69 4.5 61.1 C4.5 57.8 5.1 53.3 9.8 48 C13.2 44.2 15.8 42 18.5 39.9 C19.1 39.4 19.2 39.5 19.3 40.1 L20.5 47.4 Z M24.4 56.4 C24.2 55.7 24.3 55.6 25 55.6 C29.6 56 33.4 59.9 33.4 64.8 C33.4 68.4 31.2 71.3 28.1 72.9 C27.4 73.2 27.3 73.2 27.2 72.6 L24.4 56.4 Z"/>
+          </defs>
+
+          <g clip-path="url(#archClip)">
+            <rect x="8" y="16" width="344" height="276" fill="url(#skyGrad)"/>
+            <g fill="#FFFFFF" opacity=".85">
+              <circle cx="58" cy="62" r="2"/><circle cx="98" cy="44" r="1.4"/><circle cx="140" cy="70" r="1.7"/>
+              <circle cx="228" cy="52" r="1.6"/><circle cx="268" cy="76" r="2"/><circle cx="310" cy="58" r="1.4"/>
+              <circle cx="120" cy="98" r="1.3"/><circle cx="246" cy="100" r="1.3"/>
+            </g>
+            <use href="#sf" transform="translate(82 86) scale(1.15)" stroke="#FFFFFF" stroke-width="1.1" fill="none" opacity=".9"/>
+            <use href="#sf" transform="translate(286 90) scale(1.3)" stroke="#FFFFFF" stroke-width="1.1" fill="none" opacity=".9"/>
+            <use href="#sf" transform="translate(322 128) scale(.95)" stroke="#FFFFFF" stroke-width="1.1" fill="none" opacity=".85"/>
+
+            <!-- 먼 산 -->
+            <polygon points="-10,238 68,98 150,238" fill="#A9C7D6"/>
+            <polygon points="68,98 46,142 60,134 74,148 92,134 68,98" fill="#F4FAFC"/>
+            <polygon points="106,238 196,68 300,238" fill="#9CBDCD"/>
+            <polygon points="196,68 166,118 184,108 198,124 216,108 228,118 196,68" fill="#F4FAFC"/>
+            <polygon points="230,238 306,104 380,238" fill="#B4CFDA"/>
+            <polygon points="306,104 282,146 298,136 310,150 326,138 306,104" fill="#F4FAFC"/>
+
+            <path d="M8 218 Q80 202 160 214 Q250 226 352 210 L352 292 L8 292 Z" fill="#EDF4F6"/>
+
+            <!-- 뒤쪽 소나무 -->
+            <use href="#pine" transform="translate(40 226) scale(.85)"/>
+            <use href="#pine" transform="translate(78 222) scale(.72)"/>
+            <use href="#pine" transform="translate(300 224) scale(.8)"/>
+            <use href="#pine" transform="translate(334 232) scale(.9)"/>
+            <use href="#pine" transform="translate(20 232) scale(.7)"/>
+
+            <!-- 왼쪽 집 -->
+            <rect x="62" y="180" width="52" height="42" fill="#DCC3A4"/>
+            <polygon points="54,184 88,158 122,184" fill="#7B6350"/>
+            <path d="M60 181 L88 160 L116 181 L111 181 L88 165 L65 181 Z" fill="#FFFFFF" opacity=".95"/>
+            <rect x="82" y="200" width="12" height="22" fill="#6B5140"/>
+            <rect x="67" y="190" width="11" height="11" fill="#F4DD92" stroke="#8B6A52" stroke-width=".8"/>
+            <rect x="98" y="190" width="11" height="11" fill="#F4DD92" stroke="#8B6A52" stroke-width=".8"/>
+
+            <!-- 오른쪽 집 -->
+            <rect x="246" y="184" width="52" height="40" fill="#C5D7E2"/>
+            <polygon points="238,188 272,162 306,188" fill="#4E6B80"/>
+            <path d="M244 185 L272 164 L300 185 L295 185 L272 169 L249 185 Z" fill="#FFFFFF" opacity=".95"/>
+            <rect x="267" y="204" width="11" height="20" fill="#3F5A6E"/>
+            <rect x="251" y="194" width="11" height="10" fill="#F4DD92" stroke="#3F5A6E" stroke-width=".8"/>
+            <rect x="283" y="194" width="11" height="10" fill="#F4DD92" stroke="#3F5A6E" stroke-width=".8"/>
+
+            <!-- 눈꽃 음악 우체국 -->
+            <rect x="216" y="134" width="12" height="36" fill="#7B5E49"/>
+            <rect x="118" y="168" width="124" height="92" fill="#D8B596"/>
+            <polygon points="102,172 180,126 258,172" fill="#8C3B3B"/>
+            <path d="M108 168 L180 127 L252 168 L246 168 L180 133 L114 168 Z" fill="#FFFFFF" opacity=".95"/>
+            <circle cx="180" cy="153" r="10.5" fill="#B3925A" stroke="#F4E7CE" stroke-width="1.6"/>
+            <g transform="translate(180 153)" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" fill="none">
+              <line x1="0" y1="-6" x2="0" y2="6"/><line x1="-5.2" y1="-3" x2="5.2" y2="3"/><line x1="-5.2" y1="3" x2="5.2" y2="-3"/>
+            </g>
+            <rect x="127" y="178" width="106" height="21" rx="3" fill="#F4E9D2" stroke="#B3925A" stroke-width="1.2"/>
+            <text x="180" y="193" text-anchor="middle" font-family="'Jua','Noto Sans KR',sans-serif" font-size="12.5" fill="#7A4A2B">눈꽃 음악 우체국</text>
+            <rect x="130" y="210" width="31" height="27" rx="2" fill="#F6DF95" stroke="#8B6A52" stroke-width="1.6"/>
+            <line x1="145.5" y1="210" x2="145.5" y2="237" stroke="#8B6A52" stroke-width="1.1"/>
+            <line x1="130" y1="223.5" x2="161" y2="223.5" stroke="#8B6A52" stroke-width="1.1"/>
+            <rect x="199" y="210" width="31" height="27" rx="2" fill="#F6DF95" stroke="#8B6A52" stroke-width="1.6"/>
+            <line x1="214.5" y1="210" x2="214.5" y2="237" stroke="#8B6A52" stroke-width="1.1"/>
+            <line x1="199" y1="223.5" x2="230" y2="223.5" stroke="#8B6A52" stroke-width="1.1"/>
+            <rect x="165" y="216" width="30" height="38" rx="2" fill="#7B5E49"/>
+            <rect x="170" y="221" width="20" height="15" fill="#F6DF95"/>
+            <circle cx="190" cy="239" r="1.6" fill="#F4DD92"/>
+            <rect x="157" y="254" width="46" height="5" rx="2" fill="#E9D9BF"/>
+
+            <!-- 앞쪽 눈밭과 길 -->
+            <path d="M8 266 Q110 252 200 262 Q290 272 352 258 L352 292 L8 292 Z" fill="#F7FAFB"/>
+            <path d="M168 256 C180 270 150 280 160 292 L136 292 C124 278 152 268 148 256 Z" fill="#E9DCC3"/>
+            <path d="M158 260 C166 272 142 280 150 292" fill="none" stroke="#CBB791" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+
+            <!-- 앞쪽 소나무 -->
+            <use href="#pine" transform="translate(24 288) scale(.95)"/>
+            <use href="#pine" transform="translate(338 286) scale(1)"/>
+            <use href="#pine" transform="translate(58 292) scale(.62)"/>
+            <use href="#pine" transform="translate(304 292) scale(.66)"/>
+
+            <!-- 가로등 -->
+            <line x1="104" y1="226" x2="104" y2="258" stroke="#6B7B85" stroke-width="2"/>
+            <rect x="99" y="215" width="10" height="12" rx="2" fill="#F4DD92" stroke="#B3925A" stroke-width="1"/>
+            <line x1="258" y1="226" x2="258" y2="258" stroke="#6B7B85" stroke-width="2"/>
+            <rect x="253" y="215" width="10" height="12" rx="2" fill="#F4DD92" stroke="#B3925A" stroke-width="1"/>
+
+            <!-- 우체통 -->
+            <line x1="251" y1="274" x2="251" y2="286" stroke="#6B5A4A" stroke-width="2.6"/>
+            <rect x="243" y="256" width="15" height="19" rx="3.5" fill="#B54747"/>
+            <rect x="246.5" y="261" width="8" height="5.5" rx=".8" fill="#FFFDF8"/>
+            <path d="M246.5 261 L250.5 264.5 L254.5 261" fill="none" stroke="#B54747" stroke-width="1"/>
+
+            <!-- 앞쪽 편지 봉투 -->
+            <g transform="translate(14 224) rotate(-8)">
+              <rect x="0" y="0" width="88" height="54" rx="3.5" fill="#F7EFDC" stroke="#C9B48E" stroke-width="1.5"/>
+              <path d="M0 0 L44 28 L88 0" fill="none" stroke="#C9B48E" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M0 54 L31 30 M88 54 L57 30" fill="none" stroke="#C9B48E" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="44" cy="28" r="8.5" fill="#8C3B3B"/>
+              <g transform="translate(44 28)" stroke="#FFFFFF" stroke-width="1.2" fill="none">
+                <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-4.3" y1="-2.5" x2="4.3" y2="2.5"/><line x1="-4.3" y1="2.5" x2="4.3" y2="-2.5"/>
+              </g>
+            </g>
+
+            <!-- 앞쪽 음악 우표 -->
+            <g transform="translate(260 214) rotate(6)">
+              <rect x="0" y="0" width="56" height="70" rx="3" fill="#EAF2F6" stroke="#B8CCD7" stroke-width="1.6" stroke-dasharray="4.5 2.6"/>
+              <g stroke="#7C93A3" stroke-width=".9">
+                <line x1="7" y1="24" x2="49" y2="24"/><line x1="7" y1="29.5" x2="49" y2="29.5"/><line x1="7" y1="35" x2="49" y2="35"/>
+                <line x1="7" y1="40.5" x2="49" y2="40.5"/><line x1="7" y1="46" x2="49" y2="46"/>
+              </g>
+              <use href="#clefT" transform="translate(8 17) scale(.15)" fill="#46647A"/>
+              <ellipse cx="27" cy="37" rx="4.2" ry="2.9" fill="#46647A" transform="rotate(-14 27 37)"/>
+              <line x1="31" y1="36" x2="31" y2="22" stroke="#46647A" stroke-width="1.1"/>
+              <ellipse cx="39" cy="33" rx="4.2" ry="2.9" fill="#46647A" transform="rotate(-14 39 33)"/>
+              <line x1="43" y1="32" x2="43" y2="18" stroke="#46647A" stroke-width="1.1"/>
+              <text x="28" y="60" text-anchor="middle" font-size="5.4" letter-spacing="1.2" font-weight="700" fill="#5B7A8F" font-family="'Noto Sans KR',sans-serif">MUSIC POST</text>
+            </g>
+          </g>
+
+          <use href="#sf" transform="translate(24 22) scale(1.1)" stroke="#B3925A" stroke-width="1.3" fill="none"/>
+          <use href="#sf" transform="translate(336 22) scale(1.1)" stroke="#B3925A" stroke-width="1.3" fill="none"/>
+        </svg>
+      </div>
+
+      <div class="cover-card">
+        <label class="field" for="coverName">
+          <span class="field-label">이름</span>
+          <input class="field-input" id="coverName" type="text" maxlength="16" placeholder="이름을 적어 주세요" autocomplete="off" enterkeyhint="next">
+        </label>
+        <label class="field" for="coverGrade" style="margin-bottom:0">
+          <span class="field-label">학년 / 나이 <span style="font-weight:500;color:var(--muted)">(선택)</span></span>
+          <input class="field-input" id="coverGrade" type="text" maxlength="16" placeholder="예: 초등 3학년" autocomplete="off" enterkeyhint="done">
+        </label>
+
+        <div class="level-pick" role="radiogroup" aria-label="난이도 선택">
+          <button type="button" class="level-card selected" data-level="EASY" role="radio" aria-checked="true">
+            <span class="lv-tag">EASY</span>
+            <span class="lv-desc">4자리 우편번호<br>보기 악보를 보고 따라 그려요</span>
+            <span class="lv-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="level-card hard" data-level="HARD" role="radio" aria-checked="false">
+            <span class="lv-tag">HARD</span>
+            <span class="lv-desc">6자리 우편번호<br>계이름만 보고 직접 기보해요</span>
+            <span class="lv-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn-start" id="btnStart">특강 시작하기</button>
+        <p class="cover-err" id="coverErr" hidden>이름을 먼저 적어 주세요.</p>
+        <p class="cover-note">5가지 활동을 모두 마치면 나만의 음악 우표와 편지가 완성돼요.</p>
+      </div>
+
+      <div class="cover-bottom">ANTO MUSIC ACADEMY</div>
+    </div>
+  </section>
+
+  <!-- ==================== 활동 화면 (APP) ==================== -->
+  <section class="screen app-screen" id="screenApp" hidden>
+    <header class="topbar" id="topbar">
+      <div class="tb-row1">
+        <div class="tb-brand">❄ 눈꽃 음악 우체국</div>
+        <div class="tb-student">
+          <span id="tbName"></span>
+          <span class="lv-badge" id="tbLevel">EASY</span>
+        </div>
+      </div>
+      <div class="tb-row2">
+        <div class="tb-step"><b id="tbStepNo">01</b><span>/ 05</span><span class="tb-step-name" id="tbStepName">음악 우편번호 해독</span></div>
+        <div class="tb-score" id="tbScore">0 / 48점</div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+      <nav class="stepper" id="stepper" aria-label="활동 이동"></nav>
+    </header>
+
+    <main class="main" id="main">
+
+      <!-- ============ ACTIVITY 01 ============ -->
+      <section class="activity" id="act1">
+        <div class="act-head">
+          <div class="kicker">SNOWFLAKE MUSIC POST · ACTIVITY 01</div>
+          <h2 class="act-title">음악 우편번호 해독</h2>
+          <p class="act-desc">음표의 계이름을 적고 숫자로 바꾸어 우편번호를 완성해 보세요.</p>
+        </div>
+
+        <div class="decode" id="decodeCard">
+          <button type="button" class="decode-toggle" id="decodeToggle" aria-expanded="true" aria-controls="decodeBody">
+            <span>음악 우편번호 해독표</span>
+            <span class="decode-state" id="decodeState">접기 ▲</span>
+          </button>
+          <div class="decode-body" id="decodeBody">
+            <div class="decode-grid" id="decodeGrid"></div>
+          </div>
+        </div>
+
+        <div id="mailList" class="mail-list"></div>
+
+        <div class="act-tip">💡 음표 칸을 누르면 계이름을 고를 수 있어요. <b>도=1, 레=2, 미=3, 파=4, 솔=5, 라=6, 시=7</b></div>
+      </section>
+
+      <!-- ============ ACTIVITY 02 ============ -->
+      <section class="activity" id="act2" hidden>
+        <div class="act-head">
+          <div class="kicker">SNOWFLAKE MUSIC POST · ACTIVITY 02</div>
+          <h2 class="act-title">음악 우편물 분류</h2>
+          <p class="act-desc">남아 있는 음악 단서를 보고 분류함의 이름을 찾아 적은 뒤, 알맞은 우편번호를 적어 보세요.</p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-title">우편물 분류 규칙</div>
+          <div class="rule-grid">
+            <div class="rule-item"><span class="rule-tag">일반편지</span><span class="rule-beats">4박자</span></div>
+            <div class="rule-item"><span class="rule-tag">등기우편</span><span class="rule-beats">2박자</span></div>
+            <div class="rule-item"><span class="rule-tag">특급우편</span><span class="rule-beats">1박자</span></div>
+          </div>
+        </div>
+
+        <div class="sort-boxes" id="sortBoxes"></div>
+
+        <button type="button" class="btn btn-primary btn-block" id="btnSortCheck">분류 확인</button>
+        <div class="result-banner" id="sortResult" hidden></div>
+      </section>
+
+      <!-- ============ ACTIVITY 03 ============ -->
+      <section class="activity" id="act3" hidden>
+        <div class="act-head">
+          <div class="kicker">SNOWFLAKE MUSIC POST · ACTIVITY 03</div>
+          <h2 class="act-title">나만의 음악 우표</h2>
+          <p class="act-desc" id="act3Desc"></p>
+        </div>
+
+        <div class="stamp-tabs" id="stampTabs" role="tablist" aria-label="우표 종류"></div>
+        <div id="stampEditor"></div>
+      </section>
+
+      <!-- ============ ACTIVITY 04 ============ -->
+      <section class="activity" id="act4" hidden>
+        <div class="act-head">
+          <div class="kicker">SNOWFLAKE MUSIC POST · ACTIVITY 04</div>
+          <h2 class="act-title">눈꽃 마을 우편 배달</h2>
+          <p class="act-desc">분류한 우편번호를 보고 편지를 배달할 장소를 찾아가요. ① 특급우편 → ② 등기우편 → ③ 일반편지 순서대로 가게를 터치해 보세요.</p>
+        </div>
+
+        <div class="mission-strip" id="missionStrip"></div>
+        <p class="mission-now" id="missionNow"></p>
+
+        <div class="map-board" id="mapBoard">
+          <div class="map-bg" aria-hidden="true">
+            <svg viewBox="0 0 360 380" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="380" fill="#DCEAF0"/>
+              <path d="M0 292 Q90 274 180 288 T360 282 L360 380 L0 380 Z" fill="#EEF5F7"/>
+              <path d="M94 0 C88 86 106 150 96 220 C91 266 100 320 94 380" stroke="#A9CBE0" stroke-width="16" fill="none" opacity=".9" stroke-linecap="round"/>
+              <path d="M94 0 C88 86 106 150 96 220 C91 266 100 320 94 380" stroke="#D2E6F1" stroke-width="4.5" fill="none"/>
+              <g fill="none" stroke="#F7F0DF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+                <path d="M104 70 H258"/><path d="M104 186 H258"/><path d="M104 302 H258"/>
+                <path d="M182 70 V330"/>
+                <path d="M182 330 Q228 338 258 302"/>
+                <path d="M56 128 Q58 186 104 186"/><path d="M304 128 Q302 186 258 186"/>
+                <path d="M56 246 Q58 302 104 302"/><path d="M304 246 Q302 302 258 302"/>
+              </g>
+              <g fill="#FFFFFF" opacity=".85">
+                <circle cx="30" cy="30" r="2"/><circle cx="150" cy="24" r="1.5"/><circle cx="326" cy="36" r="1.8"/>
+                <circle cx="24" cy="176" r="1.5"/><circle cx="340" cy="186" r="1.6"/><circle cx="28" cy="352" r="1.5"/>
+                <circle cx="340" cy="356" r="1.8"/><circle cx="152" cy="356" r="1.4"/>
+              </g>
+              <g fill="#4E6E5D" opacity=".55">
+                <polygon points="24,112 32,96 40,112"/><polygon points="322,120 331,100 340,120"/>
+                <polygon points="16,344 26,324 36,344"/><polygon points="330,342 339,326 348,342"/>
+              </g>
+            </svg>
+          </div>
+          <div class="shops-grid" id="shopsGrid"></div>
+          <svg class="route-layer" id="routeLayer" aria-hidden="true"></svg>
+          <div class="postoffice" id="postOffice"><span aria-hidden="true">🏤</span><span>눈꽃 음악 우체국 <small>출발</small></span></div>
+        </div>
+
+        <p class="route-text" id="routeText"></p>
+
+        <div class="act-actions two">
+          <button type="button" class="btn btn-ghost" id="btnResetRoute">다시 선택</button>
+          <button type="button" class="btn btn-primary" id="btnCheckRoute">배달 완료 확인</button>
+        </div>
+        <div class="result-banner" id="routeResult" hidden></div>
+      </section>
+
+      <!-- ============ ACTIVITY 05 ============ -->
+      <section class="activity" id="act5" hidden>
+        <div class="act-head">
+          <div class="kicker">SNOWFLAKE MUSIC POST · ACTIVITY 05</div>
+          <h2 class="act-title">마음을 담은 음악 편지</h2>
+          <p class="act-desc">소중한 사람에게 전하고 싶은 이야기를 적어 보세요. 편지를 다 쓴 뒤 봉투로 넘겨 보면 Activity 03에서 만든 음악 우표가 봉투에 붙어 있어요!</p>
+        </div>
+
+        <div class="letter-form">
+          <label class="field" for="letterTo">
+            <span class="field-label">To. 받는 사람</span>
+            <input class="field-input" id="letterTo" type="text" maxlength="24" placeholder="편지를 받을 사람" autocomplete="off">
+          </label>
+          <label class="field" for="letterBody">
+            <span class="field-label">편지 내용</span>
+            <textarea class="field-input" id="letterBody" maxlength="300" placeholder="전하고 싶은 마음을 적어 보세요. (예: 올 한 해 고마웠어요!)"></textarea>
+          </label>
+          <label class="field" for="letterFrom" style="margin-bottom:0">
+            <span class="field-label">From. 보내는 사람</span>
+            <input class="field-input" id="letterFrom" type="text" maxlength="24" placeholder="보내는 사람" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="preview-tabs" role="tablist" aria-label="편지 미리보기">
+          <button type="button" class="preview-tab active" data-side="inside" role="tab" aria-selected="true">안쪽면 · 편지</button>
+          <button type="button" class="preview-tab" data-side="outside" role="tab" aria-selected="false">바깥면 · 봉투</button>
+        </div>
+        <div class="preview-stage" id="previewStage"></div>
+        <p class="letter-status" id="letterStatus"></p>
+
+        <div class="letter-actions">
+          <button type="button" class="btn btn-gold" id="btnSavePng">💌 완성 편지 PNG 저장</button>
+          <button type="button" class="btn btn-primary" id="btnSubmit">결과 제출하고 완료하기</button>
+          <p class="submit-err" id="submitErr" hidden></p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottombar" id="bottomBar" aria-label="활동 이동">
+      <button type="button" class="btn btn-ghost" id="btnPrev">← 이전</button>
+      <button type="button" class="btn btn-primary" id="btnNext">다음 활동 →</button>
+    </nav>
+  </section>
+
+  <!-- ==================== 완료 화면 (DONE) ==================== -->
+  <section class="screen done-screen" id="screenDone" hidden>
+    <div class="done-card" id="doneBody"></div>
+    <div class="done-foot">ANTO MUSIC ACADEMY · SNOWFLAKE MUSIC POST</div>
+  </section>
+</div>
+
+<!-- ==================== 계이름 선택 패드 (바텀시트) ==================== -->
+<div class="sheet-overlay" id="padOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="padTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <h3 id="padTitle">음표의 계이름을 골라 주세요</h3>
+    <p id="padSub"></p>
+    <div class="pad-grid" id="padGrid"></div>
+    <button type="button" class="btn btn-ghost btn-block" id="padClose">닫기</button>
+  </div>
+</div>
+
+<!-- ==================== 편지 PNG 미리보기 모달 ==================== -->
+<div class="modal-overlay" id="imgOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="imgTitle">
+    <h3 id="imgTitle">완성 편지 이미지가 만들어졌어요!</h3>
+    <img id="imgPreview" alt="완성된 음악 편지 이미지">
+    <p class="hint">이미지를 길게 눌러 ‘사진에 저장’을 골라도 저장할 수 있어요.</p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-ghost" id="imgClose">닫기</button>
+      <a class="btn btn-primary" id="imgDownload" href="#" download>이미지 내려받기</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     ★ 설정 상수 (CONFIG)
+     --------------------------------------------------------------------------
+     · endpoint    : Google Apps Script 웹앱 URL처럼 JSON POST를 받아 주는 주소.
+                     값이 있으면 [결과 제출하고 완료하기]를 누를 때 아래 payload를
+                     fetch(CONFIG.endpoint, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) })
+                     형태로 전송합니다. (Apps Script는 application/json POST에서 CORS preflight를 거부하므로 text/plain 사용)
+                     비어 있으면 전송 없이 로컬 완료/점수 화면만 정상 동작합니다.
+     · academyName : 학원 이름.
+
+     전송 payload 필드(순서 고정):
+       name, level("EASY"|"HARD"), totalScore, maxScore, act1Score, act2Score,
+       act3Done("완료"|"미완료"), act4Score, deliveryRoute(예: "서점 → 꽃집 → 카페"),
+       letterDone("완료"|"미완료")
+     ========================================================================== */
+  var CONFIG = {
+    endpoint: "https://script.google.com/macros/s/AKfycbxc3cAO0juRiCWivj_cMyT6U7-H2VCfvOmEbWoFpG6iH1UNVTKohG2hYenA_r_wxWO3/exec", // Google Apps Script 웹앱 URL (안토음악학원 눈꽃음악우체국 특강 기록 시트로 전송)
+    academyName: "안토음악학원"
+  };
+
+  /* ==========================================================================
+     ★ PDF(안토음악학원 겨울 특강 교재 「눈꽃 음악 우체국」) 벡터 좌표로 검증한 데이터
+     --------------------------------------------------------------------------
+     - 음이름/우편번호는 PDF 2~3p 오선지의 실제 음표 위치(음자리표·줄/칸·덧줄)에서 읽어
+       도=1, 레=2, 미=3, 파=4, 솔=5, 라=6, 시=7 로 변환한 값입니다.
+     - EASY  : MAIL01 1527(카페) / MAIL02 2641(꽃집) / MAIL03 5317(서점)
+     - HARD  : MAIL01 472536(카페) / MAIL02 572631(꽃집) / MAIL03 347613(서점)
+     - 지도(7~8p)의 9개 가게 우편번호와 정확히 일치하며, 배달 순서는 두 난이도 모두
+       특급우편(서점) → 등기우편(꽃집) → 일반편지(카페) 입니다.
+     ========================================================================== */
+  var KO = ['도', '레', '미', '파', '솔', '라', '시'];
+
+  var CLEF = {
+    treble: {
+      d: "M21.3 38.7 C21.2 38 21.3 38 21.7 37.6 C27.8 31.9 32.4 24.7 32.4 16 C32.4 11.1 31.1 6.2 28.7 2.8 C27.9 1.6 26.4 0 25.8 0 C25 0 23.2 1.5 22.1 2.7 C17.9 7.4 16.5 14.4 16.5 20.4 C16.5 23.6 17 27.3 17.4 29.6 C17.5 30.3 17.5 30.4 16.8 31 C8.7 37.8 0 45.9 0 57.3 C0 67.2 6.7 76.5 20.6 76.5 C21.9 76.5 23.4 76.4 24.6 76.2 C25.2 76.1 25.3 76 25.4 76.7 C26.1 80.5 26.9 85.4 26.9 88.1 C26.9 96.5 21.3 97.5 17.9 97.5 C14.8 97.5 13.4 96.6 13.4 95.9 C13.4 95.5 13.9 95.3 15.2 94.9 C17 94.4 19 92.9 19 89.6 C19 86.5 17 83.8 13.5 83.8 C9.8 83.8 7.5 86.8 7.5 90.3 C7.5 94 9.7 99.6 18.3 99.6 C22 99.6 29.4 97.8 29.4 88.2 C29.4 85 28.4 79.6 27.8 76.1 C27.7 75.4 27.7 75.5 28.5 75.1 C34.2 72.8 38 68 38 61.6 C38 54.4 32.7 48 24.4 48 C22.9 48 22.9 48 22.7 46.9 L21.3 38.7 Z M26.7 8.8 C28.5 8.8 30 10.3 30 13.4 C30 19.7 24.6 24.8 20.2 28.7 C19.8 29.1 19.6 29 19.4 28.3 C19.2 26.8 19.1 24.9 19.1 23.1 C19.1 14.2 23.2 8.8 26.7 8.8 Z M20.5 47.4 C20.6 48.5 20.6 48.4 19.6 48.7 C14.6 50.4 11.4 54.9 11.4 59.8 C11.4 64.8 14.1 68.5 17.9 69.8 C18.4 70 19.1 70.1 19.4 70.1 C19.9 70.1 20.1 69.8 20.1 69.5 C20.1 69.1 19.7 68.9 19.3 68.8 C16.9 67.8 15.2 65.3 15.2 62.7 C15.2 59.4 17.4 57 20.9 56.1 C21.8 55.8 21.9 55.9 22 56.5 L24.8 73.4 C25 74.1 24.9 74.1 24.1 74.2 C23.1 74.4 22 74.5 20.9 74.5 C10.9 74.5 4.5 69 4.5 61.1 C4.5 57.8 5.1 53.3 9.8 48 C13.2 44.2 15.8 42 18.5 39.9 C19.1 39.4 19.2 39.5 19.3 40.1 L20.5 47.4 Z M24.4 56.4 C24.2 55.7 24.3 55.6 25 55.6 C29.6 56 33.4 59.9 33.4 64.8 C33.4 68.4 31.2 71.3 28.1 72.9 C27.4 73.2 27.3 73.2 27.2 72.6 L24.4 56.4 Z",
+      w: 38.03, h: 99.57
+    },
+    bass: {
+      d: "M14.6 0 C4.7 0 0.3 7.2 0.3 12.6 C0.3 17.2 2.6 21.1 7.2 21.1 C10.8 21.1 13.3 18.6 13.3 15.1 C13.3 11.5 10.6 9.2 7.8 9.2 C6.3 9.2 5.7 9.6 5 9.6 C4.3 9.6 4.1 9.1 4.1 8.5 C4.1 6.3 7.5 2.1 13.3 2.1 C19.3 2.1 21.9 8 21.9 16.9 C21.9 32.8 14.1 41.6 0.8 49.1 C0.3 49.4 0 49.7 0 50.2 C0 50.5 0.2 50.8 0.8 50.8 C1 50.8 1.3 50.7 1.7 50.5 C15.6 43.7 30.4 33.7 30.4 16.4 C30.4 6.6 24.4 0 14.6 0 Z M35.9 4.6 C34.2 4.6 32.8 6 32.8 7.8 C32.8 9.5 34.2 10.9 35.9 10.9 C37.7 10.9 39.1 9.5 39.1 7.8 C39.1 6 37.7 4.6 35.9 4.6 Z M36 18.9 C34.3 18.9 32.9 20.2 32.9 21.9 C32.9 23.7 34.3 25 36 25 C37.8 25 39.1 23.7 39.1 21.9 C39.1 20.2 37.8 18.9 36 18.9 Z",
+      w: 39.06, h: 50.83
+    }
+  };
+
+  /* step: C4 = 0, D4 = 1, E4 = 2 ... B4 = 6, C5 = 7 / C3 = -7, C2 = -14 ... (한 칸 = 1) */
+  var ACT1_DATA = {
+    EASY: [
+      { clef: 'treble', noteType: 'whole',   steps: [0, 4, 1, 6],        zip: '1527', shop: '카페', kind: '일반편지' },
+      { clef: 'treble', noteType: 'half',    steps: [1, 5, 3, 7],        zip: '2641', shop: '꽃집', kind: '등기우편' },
+      { clef: 'bass',   noteType: 'quarter', steps: [-3, -5, 0, -1],     zip: '5317', shop: '서점', kind: '특급우편' }
+    ],
+    HARD: [
+      { clef: 'treble', noteType: 'whole',   steps: [3, -1, 1, 4, 2, -2],   zip: '472536', shop: '카페', kind: '일반편지' },
+      { clef: 'treble', noteType: 'half',    steps: [11, 6, 1, 5, 2, 7],   zip: '572631', shop: '꽃집', kind: '등기우편' },
+      { clef: 'bass',   noteType: 'quarter', steps: [-12, -4, -1, -9, 0, 2], zip: '347613', shop: '서점', kind: '특급우편' }
+    ]
+  };
+
+  var ACT2_BOX_ICONS = ['half', 'whole', 'quarter']; /* PDF 4p 분류함 순서: 2분음표 → 온음표 → 4분음표 */
+
+  var SHOPS = [
+    { key: 'library',    name: '도서관',      zip: { EASY: '2461', HARD: '572613' }, icon: '📚', roof: '#7B6350', wall: '#D9C3A8' },
+    { key: 'flower',     name: '꽃집',        zip: { EASY: '2641', HARD: '572631' }, icon: '🌷', roof: '#4E6E5D', wall: '#CFE0D8' },
+    { key: 'stationery', name: '문구점',      zip: { EASY: '5137', HARD: '347631' }, icon: '✏️', roof: '#5B7A8F', wall: '#C9D9E6' },
+    { key: 'cafe',       name: '카페',        zip: { EASY: '1527', HARD: '472536' }, icon: '☕', roof: '#8C5A44', wall: '#E6CBB5' },
+    { key: 'clock',      name: '시계방',      zip: { EASY: '3517', HARD: '374613' }, icon: '🕰️', roof: '#8A6A4F', wall: '#E3D3BD' },
+    { key: 'music',      name: '음악 상점',   zip: { EASY: '2614', HARD: '576231' }, icon: '🎵', roof: '#3F5D77', wall: '#C6D6E4' },
+    { key: 'bakery',     name: '베이커리',    zip: { EASY: '1257', HARD: '472563' }, icon: '🥐', roof: '#A8524B', wall: '#EBD0C2' },
+    { key: 'toys',       name: '장난감 가게', zip: { EASY: '1572', HARD: '427536' }, icon: '🧸', roof: '#8A5A72', wall: '#E7D0DA' },
+    { key: 'book',       name: '서점',        zip: { EASY: '5317', HARD: '347613' }, icon: '📖', roof: '#6E6A4E', wall: '#DDD8C0' }
+  ];
+  /* ① 특급우편 → ② 등기우편 → ③ 일반편지 */
+  var TARGET_ROUTE = ['book', 'flower', 'cafe'];
+
+  var STAMP_ORDER = ['general', 'register', 'express'];
+  var STAMP_DEFS = {
+    general: {
+      key: 'general', title: '일반편지 우표', short: '일반편지', noteType: 'whole', noteLabel: '온음표', beats: '4박자', clef: 'treble',
+      targets: { EASY: [0, 4], HARD: [0, 2, 4, 6] } /* 도-솔 / 가운데도-미-솔-시 */
+    },
+    register: {
+      key: 'register', title: '등기우편 우표', short: '등기우편', noteType: 'half', noteLabel: '2분음표', beats: '2박자', clef: 'bass',
+      targets: { EASY: [-4, -3], HARD: [-7, -5, -3, -1] } /* 파-솔 / 낮은도-미-솔-시 */
+    },
+    express: {
+      key: 'express', title: '특급우편 우표', short: '특급우편', noteType: 'quarter', noteLabel: '4분음표', beats: '1박자', clef: 'treble',
+      targets: { EASY: [2, 7], HARD: [5, 3, 1, 0] } /* 미-도 / 라-파-레-가운데도 */
+    }
+  };
+
+  var SWATCHES = [
+    { main: '#5B7A8F', deep: '#44637A', soft: '#E6EFF4', ink: '#FFFFFF' },
+    { main: '#B3925A', deep: '#8A6C35', soft: '#F7EFDD', ink: '#2E2412' },
+    { main: '#8C3B3B', deep: '#7A2F2F', soft: '#F7E6E6', ink: '#FFFFFF' },
+    { main: '#4E6E5D', deep: '#3D5B4B', soft: '#E5EFE9', ink: '#FFFFFF' },
+    { main: '#263B4D', deep: '#263B4D', soft: '#E2E9EF', ink: '#FFFFFF' },
+    { main: '#A8657A', deep: '#8A4C5F', soft: '#F5E5EB', ink: '#FFFFFF' }
+  ];
+
+  var STICKERS = ['❄️', '⭐', '🎵', '💌', '🌲', '❤️'];
+  var ACT_NAMES = ['음악 우편번호 해독', '음악 우편물 분류', '나만의 음악 우표', '눈꽃 마을 우편 배달', '마음을 담은 음악 편지'];
+  var STEP_SHORT = ['해독', '분류', '우표', '배달', '편지'];
+
+  /* ==========================================================================
+     상태
+     ========================================================================== */
+  var state = null;
+  var coverLevel = 'EASY';
+  var padTarget = null;
+  var toastTimer = null;
+  var lastFocus = null;
+
+  function freshAct1(level) {
+    return ACT1_DATA[level].map(function (m) {
+      return { ans: m.steps.map(function () { return null; }), graded: false, hint: false };
+    });
+  }
+  function freshStamp(key) {
+    return { notes: [], stickers: [], color: STAMP_ORDER.indexOf(key), seq: 0, last: null };
+  }
+  function freshState(name, grade, level) {
+    var lv = level === 'HARD' ? 'HARD' : 'EASY';
+    return {
+      name: name || '',
+      grade: grade || '',
+      level: lv,
+      current: 0,
+      act1: freshAct1(lv),
+      act2: {
+        boxes: [0, 1, 2].map(function () { return { type: null, note: null, beats: null, zip: null }; }),
+        graded: false
+      },
+      act3: {
+        stamps: { general: freshStamp('general'), register: freshStamp('register'), express: freshStamp('express') },
+        current: 'general', rep: '', selectedSticker: null, seq: 0
+      },
+      act4: { route: [], graded: false },
+      act5: { to: '', body: '', from: name || '' },
+      previewSide: 'inside',
+      submitStatus: 'idle',
+      lastPayload: null,
+      pngUrl: ''
+    };
+  }
+
+  /* ==========================================================================
+     공통 도우미
+     ========================================================================== */
+  function byId(id) { return document.getElementById(id); }
+  function qs(sel, root) { return (root || document).querySelector(sel); }
+  function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(n) { return String(Math.round(n * 100) / 100); }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function nameIdx(step) { return ((step % 7) + 7) % 7; }
+  function koOfStep(step) { return KO[nameIdx(step)]; }
+  function smartLabel(step) {
+    if (step === 0) return '가운데 도';
+    if (step === -7) return '낮은 도';
+    if (step === 7) return '높은 도';
+    return koOfStep(step);
+  }
+  function shopByKey(key) {
+    for (var i = 0; i < SHOPS.length; i++) { if (SHOPS[i].key === key) return SHOPS[i]; }
+    return null;
+  }
+  function act2Correct(level) {
+    var m = ACT1_DATA[level]; /* m[0] 일반(온음표), m[1] 등기(2분음표), m[2] 특급(4분음표) */
+    return [
+      { type: '등기우편', note: '2분음표', beats: '2박자', zip: m[1].zip },
+      { type: '일반편지', note: '온음표',  beats: '4박자', zip: m[0].zip },
+      { type: '특급우편', note: '4분음표', beats: '1박자', zip: m[2].zip }
+    ];
+  }
+  function describeStep(clef, step) {
+    var bottomStep = clef === 'treble' ? 2 : -10;
+    var topStep = bottomStep + 8;
+    var kord = ['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째'];
+    function ord(i) { return kord[i - 1] || (i + '번째'); }
+    if (step < bottomStep) {
+      var d = bottomStep - step;
+      if (d === 1) return '오선 바로 아래 칸';
+      var ln = Math.floor(d / 2);
+      if (d % 2 === 0) return '아래 ' + ord(ln) + ' 덧줄';
+      return '아래 ' + ord(ln) + ' 덧줄 아래 칸';
+    }
+    if (step > topStep) {
+      var d2 = step - topStep;
+      if (d2 === 1) return '오선 바로 위 칸';
+      var ln2 = Math.floor(d2 / 2);
+      if (d2 % 2 === 0) return '위 ' + ord(ln2) + ' 덧줄';
+      return '위 ' + ord(ln2) + ' 덧줄 위 칸';
+    }
+    var idx = step - bottomStep;
+    if (idx % 2 === 0) return ord(idx / 2 + 1) + ' 줄';
+    return ord((idx + 1) / 2) + ' 칸';
+  }
+  function toast(msg) {
+    var el = byId('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2500);
+  }
+
+  /* ==========================================================================
+     DOM 캐시
+     ========================================================================== */
+  var els = {};
+  function cacheEls() {
+    els.screenCover = byId('screenCover');
+    els.screenApp = byId('screenApp');
+    els.screenDone = byId('screenDone');
+    els.coverName = byId('coverName');
+    els.coverGrade = byId('coverGrade');
+    els.coverErr = byId('coverErr');
+    els.btnStart = byId('btnStart');
+    els.tbName = byId('tbName');
+    els.tbLevel = byId('tbLevel');
+    els.tbStepNo = byId('tbStepNo');
+    els.tbStepName = byId('tbStepName');
+    els.tbScore = byId('tbScore');
+    els.progressFill = byId('progressFill');
+    els.stepper = byId('stepper');
+    els.mailList = byId('mailList');
+    els.decodeToggle = byId('decodeToggle');
+    els.decodeBody = byId('decodeBody');
+    els.decodeState = byId('decodeState');
+    els.decodeGrid = byId('decodeGrid');
+    els.sortBoxes = byId('sortBoxes');
+    els.btnSortCheck = byId('btnSortCheck');
+    els.sortResult = byId('sortResult');
+    els.act3Desc = byId('act3Desc');
+    els.stampTabs = byId('stampTabs');
+    els.stampEditor = byId('stampEditor');
+    els.missionStrip = byId('missionStrip');
+    els.missionNow = byId('missionNow');
+    els.mapBoard = byId('mapBoard');
+    els.shopsGrid = byId('shopsGrid');
+    els.postOffice = byId('postOffice');
+    els.routeLayer = byId('routeLayer');
+    els.routeText = byId('routeText');
+    els.btnCheckRoute = byId('btnCheckRoute');
+    els.btnResetRoute = byId('btnResetRoute');
+    els.routeResult = byId('routeResult');
+    els.letterTo = byId('letterTo');
+    els.letterBody = byId('letterBody');
+    els.letterFrom = byId('letterFrom');
+    els.previewTabs = qs('.preview-tabs');
+    els.previewStage = byId('previewStage');
+    els.letterStatus = byId('letterStatus');
+    els.btnSavePng = byId('btnSavePng');
+    els.btnSubmit = byId('btnSubmit');
+    els.submitErr = byId('submitErr');
+    els.btnPrev = byId('btnPrev');
+    els.btnNext = byId('btnNext');
+    els.doneBody = byId('doneBody');
+    els.padOverlay = byId('padOverlay');
+    els.padTitle = byId('padTitle');
+    els.padSub = byId('padSub');
+    els.padGrid = byId('padGrid');
+    els.padClose = byId('padClose');
+    els.imgOverlay = byId('imgOverlay');
+    els.imgPreview = byId('imgPreview');
+    els.imgDownload = byId('imgDownload');
+    els.imgClose = byId('imgClose');
+    els.actEls = [byId('act1'), byId('act2'), byId('act3'), byId('act4'), byId('act5')];
+  }
+
+  /* ==========================================================================
+     SVG 렌더링 도우미
+     ========================================================================== */
+  function staffSVG(o) {
+    o = o || {};
+    var clef = o.clef || 'treble';
+    var W = o.width || 360, H = o.height || 134;
+    var topY = (o.topY == null) ? 46 : o.topY;
+    var sp = o.spacing || 13, half = sp / 2;
+    var bottomY = topY + sp * 4;
+    var bottomStep = clef === 'treble' ? 2 : -10;
+    var topStep = bottomStep + 8;
+    var midStep = bottomStep + 4;
+    var xLeft = (o.xLeft == null) ? 58 : o.xLeft;
+    var xRight = (o.xRight == null) ? (W - 8) : o.xRight;
+    var notes = o.notes || [];
+    var n = notes.length || 1;
+    var colW = (xRight - xLeft) / n;
+    var color = o.color || '#1f1f1f';
+    var out = '';
+    var i, y;
+
+    for (i = 0; i < 5; i++) {
+      y = topY + sp * i;
+      out += '<line x1="4" y1="' + fmt(y) + '" x2="' + (W - 4) + '" y2="' + fmt(y) + '" stroke="' + color + '" stroke-width="1.25"/>';
+    }
+    out += '<line x1="' + (W - 13) + '" y1="' + fmt(topY) + '" x2="' + (W - 13) + '" y2="' + fmt(bottomY) + '" stroke="' + color + '" stroke-width="1.35"/>';
+    out += '<line x1="' + (W - 6) + '" y1="' + fmt(topY) + '" x2="' + (W - 6) + '" y2="' + fmt(bottomY) + '" stroke="' + color + '" stroke-width="3.2"/>';
+
+    var cf = CLEF[clef];
+    var targetH = (clef === 'treble' ? 7.02 : 3.586) * sp;
+    var sc = targetH / cf.h;
+    var cx = 4 + 0.46 * sp;
+    var cy = topY + (clef === 'treble' ? -1.39 * sp : -0.045 * sp);
+    out += '<path d="' + cf.d + '" fill="' + color + '" transform="translate(' + fmt(cx) + ' ' + fmt(cy) + ') scale(' + Number(sc.toFixed(4)) + ')"/>';
+
+    var ledgerHalf = sp * 0.86;
+    notes.forEach(function (nt, idx) {
+      var step = nt.step;
+      var x = xLeft + (idx + 0.5) * colW;
+      var ny = bottomY - (step - bottomStep) * half;
+      var s, ly;
+      if (step < bottomStep) {
+        for (s = bottomStep - 2; s >= step; s -= 2) {
+          ly = bottomY - (s - bottomStep) * half;
+          out += '<line x1="' + fmt(x - ledgerHalf) + '" y1="' + fmt(ly) + '" x2="' + fmt(x + ledgerHalf) + '" y2="' + fmt(ly) + '" stroke="' + color + '" stroke-width="1.25"/>';
+        }
+      }
+      if (step > topStep) {
+        for (s = topStep + 2; s <= step; s += 2) {
+          ly = bottomY - (s - bottomStep) * half;
+          out += '<line x1="' + fmt(x - ledgerHalf) + '" y1="' + fmt(ly) + '" x2="' + fmt(x + ledgerHalf) + '" y2="' + fmt(ly) + '" stroke="' + color + '" stroke-width="1.25"/>';
+        }
+      }
+      var type = nt.type || o.noteType || 'quarter';
+      var st = o.statuses && o.statuses[idx] ? o.statuses[idx] : null;
+      var col = st === 'ok' ? '#3E7A5A' : (st === 'bad' ? '#B54747' : color);
+      var up = step < midStep;
+      if (type !== 'whole') {
+        var sx = up ? x + 6.2 : x - 6.2;
+        var sy = up ? ny - 1 : ny + 1;
+        var ey = up ? ny - 26 : ny + 26;
+        out += '<line x1="' + fmt(sx) + '" y1="' + fmt(sy) + '" x2="' + fmt(sx) + '" y2="' + fmt(ey) + '" stroke="' + col + '" stroke-width="1.7" stroke-linecap="round"/>';
+      }
+      var rot = 'rotate(-14 ' + fmt(x) + ' ' + fmt(ny) + ')';
+      if (type === 'whole') {
+        out += '<ellipse cx="' + fmt(x) + '" cy="' + fmt(ny) + '" rx="7.4" ry="4.9" fill="#fff" stroke="' + col + '" stroke-width="2.4" transform="' + rot + '"/>';
+      } else if (type === 'half') {
+        out += '<ellipse cx="' + fmt(x) + '" cy="' + fmt(ny) + '" rx="6.6" ry="4.9" fill="#fff" stroke="' + col + '" stroke-width="1.9" transform="' + rot + '"/>';
+      } else {
+        out += '<ellipse cx="' + fmt(x) + '" cy="' + fmt(ny) + '" rx="6.4" ry="4.7" fill="' + col + '" transform="' + rot + '"/>';
+      }
+      if (o.labels && o.labels[idx]) {
+        out += '<text x="' + fmt(x) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="#263B4D" font-family="\'Noto Sans KR\',\'Apple SD Gothic Neo\',sans-serif">' + esc(o.labels[idx]) + '</text>';
+      }
+    });
+
+    var cls = 'staff-svg' + (o.className ? ' ' + o.className : '');
+    return '<svg class="' + cls + '" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(o.aria || '오선지 악보') + '">' + out + '</svg>';
+  }
+
+  function noteIconSVG(type) {
+    var col = '#263B4D';
+    var s = '<svg viewBox="0 0 44 66" width="44" height="66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+    if (type === 'whole') {
+      s += '<ellipse cx="22" cy="44" rx="15" ry="9.5" fill="#fff" stroke="' + col + '" stroke-width="4" transform="rotate(-14 22 44)"/>';
+    } else if (type === 'half') {
+      s += '<line x1="33" y1="42" x2="33" y2="8" stroke="' + col + '" stroke-width="3.2" stroke-linecap="round"/>';
+      s += '<ellipse cx="20" cy="46" rx="13" ry="8.5" fill="#fff" stroke="' + col + '" stroke-width="3.4" transform="rotate(-14 20 46)"/>';
+    } else {
+      s += '<line x1="33" y1="42" x2="33" y2="8" stroke="' + col + '" stroke-width="3.2" stroke-linecap="round"/>';
+      s += '<ellipse cx="20" cy="46" rx="13.5" ry="9.5" fill="' + col + '" transform="rotate(-14 20 46)"/>';
+    }
+    return s + '</svg>';
+  }
+
+  function scallopPath(w, h, r) {
+    var nx = Math.max(1, Math.round(w / (r * 2))), dx = w / nx;
+    var ny = Math.max(1, Math.round(h / (r * 2))), dy = h / ny;
+    var d = 'M0 0 ';
+    var i;
+    for (i = 0; i < nx; i++) d += 'a ' + fmt(dx / 2) + ' ' + fmt(r) + ' 0 0 1 ' + fmt(dx) + ' 0 ';
+    for (i = 0; i < ny; i++) d += 'a ' + fmt(r) + ' ' + fmt(dy / 2) + ' 0 0 1 0 ' + fmt(dy) + ' ';
+    for (i = 0; i < nx; i++) d += 'a ' + fmt(dx / 2) + ' ' + fmt(r) + ' 0 0 1 ' + fmt(-dx) + ' 0 ';
+    for (i = 0; i < ny; i++) d += 'a ' + fmt(r) + ' ' + fmt(dy / 2) + ' 0 0 1 0 ' + fmt(-dy) + ' ';
+    return d + 'Z';
+  }
+
+  /* 우표 SVG (편집용/썸네일/내보내기 공용) */
+  function stampSVG(key, opts) {
+    opts = opts || {};
+    var def = STAMP_DEFS[key];
+    var st = (state && state.act3) ? state.act3.stamps[key] : null;
+    var sw = st ? SWATCHES[st.color % SWATCHES.length] : SWATCHES[STAMP_ORDER.indexOf(key) % SWATCHES.length];
+    var W = 320, H = 240;
+    var out = '';
+    out += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="' + sw.soft + '"/>';
+    out += '<path d="' + scallopPath(302, 222, 5.6) + '" transform="translate(9 9)" fill="#FFFFFF" stroke="' + sw.main + '" stroke-width="1.4"/>';
+    out += '<rect x="25" y="24" width="270" height="192" rx="5" fill="none" stroke="' + sw.deep + '" stroke-width="1.1" opacity="0.55"/>';
+
+    /* 오선지: 위아래로 넉넉하게(sp=18) 그려 손가락으로 정확히 짚기 쉽게 한다 */
+    var sp = 18, half = sp / 2, topY = 52, bottomY = topY + sp * 4;
+    var bottomStep = def.clef === 'treble' ? 2 : -10;
+    var topStep = bottomStep + 8;
+    var midStep = bottomStep + 4;
+    var i, y;
+    for (i = 0; i < 5; i++) {
+      y = topY + sp * i;
+      out += '<line x1="34" y1="' + y + '" x2="284" y2="' + y + '" stroke="#1f1f1f" stroke-width="1.2"/>';
+    }
+    out += '<line x1="278" y1="' + topY + '" x2="278" y2="' + bottomY + '" stroke="#1f1f1f" stroke-width="1.2"/>';
+    out += '<line x1="283" y1="' + topY + '" x2="283" y2="' + bottomY + '" stroke="#1f1f1f" stroke-width="2.8"/>';
+
+    var cf = CLEF[def.clef];
+    var targetH = (def.clef === 'treble' ? 7.02 : 3.586) * sp;
+    var sc = targetH / cf.h;
+    var cx = 30;
+    var cy = topY + (def.clef === 'treble' ? -1.39 * sp : -0.045 * sp);
+    out += '<path d="' + cf.d + '" fill="#1f1f1f" transform="translate(' + fmt(cx) + ' ' + fmt(cy) + ') scale(' + Number(sc.toFixed(4)) + ')"/>';
+
+    var slotX0 = 86, slotW = (272 - 86) / 6;
+    var notes = st ? st.notes.slice().sort(function (a, b) { return a.slot - b.slot; }) : [];
+    notes.forEach(function (nt) {
+      var x = slotX0 + (nt.slot + 0.5) * slotW;
+      var ny = bottomY - (nt.step - bottomStep) * half;
+      var lh = 13, s, ly;
+      if (nt.step < bottomStep) {
+        for (s = bottomStep - 2; s >= nt.step; s -= 2) {
+          ly = bottomY - (s - bottomStep) * half;
+          out += '<line x1="' + fmt(x - lh) + '" y1="' + fmt(ly) + '" x2="' + fmt(x + lh) + '" y2="' + fmt(ly) + '" stroke="#1f1f1f" stroke-width="1.3"/>';
+        }
+      }
+      if (nt.step > topStep) {
+        for (s = topStep + 2; s <= nt.step; s += 2) {
+          ly = bottomY - (s - bottomStep) * half;
+          out += '<line x1="' + fmt(x - lh) + '" y1="' + fmt(ly) + '" x2="' + fmt(x + lh) + '" y2="' + fmt(ly) + '" stroke="#1f1f1f" stroke-width="1.3"/>';
+        }
+      }
+      var type = def.noteType;
+      var up = nt.step < midStep;
+      if (type !== 'whole') {
+        var sx = up ? x + 8 : x - 8;
+        var sy = up ? ny - 1 : ny + 1;
+        var ey = up ? ny - 32 : ny + 32;
+        out += '<line x1="' + fmt(sx) + '" y1="' + fmt(sy) + '" x2="' + fmt(sx) + '" y2="' + fmt(ey) + '" stroke="#1f1f1f" stroke-width="2.1" stroke-linecap="round"/>';
+      }
+      var rot = 'rotate(-14 ' + fmt(x) + ' ' + fmt(ny) + ')';
+      if (type === 'whole') {
+        out += '<ellipse cx="' + fmt(x) + '" cy="' + fmt(ny) + '" rx="9.4" ry="6.4" fill="#fff" stroke="#1f1f1f" stroke-width="2.6" transform="' + rot + '"/>';
+      } else if (type === 'half') {
+        out += '<ellipse cx="' + fmt(x) + '" cy="' + fmt(ny) + '" rx="8.5" ry="6.4" fill="#fff" stroke="#1f1f1f" stroke-width="2" transform="' + rot + '"/>';
+      } else {
+        out += '<ellipse cx="' + fmt(x) + '" cy="' + fmt(ny) + '" rx="8.3" ry="6.1" fill="#1f1f1f" transform="' + rot + '"/>';
+      }
+    });
+
+    out += '<text x="32" y="200" font-size="10.5" letter-spacing="2.2" font-weight="700" fill="' + sw.deep + '" font-family="\'Noto Sans KR\',\'Apple SD Gothic Neo\',sans-serif">SNOWFLAKE POST</text>';
+    out += '<g transform="translate(268 196)" stroke="' + sw.deep + '" stroke-width="1.2" fill="none" opacity=".8"><line x1="0" y1="-6" x2="0" y2="6"/><line x1="-5.2" y1="-3" x2="5.2" y2="3"/><line x1="-5.2" y1="3" x2="5.2" y2="-3"/></g>';
+
+    if (st) {
+      st.stickers.forEach(function (sk) {
+        out += '<text x="' + fmt(sk.x) + '" y="' + fmt(sk.y) + '" font-size="' + (sk.size || 24) + '" text-anchor="middle" dominant-baseline="central" font-family="\'Apple Color Emoji\',\'Segoe UI Emoji\',\'Noto Color Emoji\',sans-serif">' + sk.emoji + '</text>';
+      });
+    }
+    if (opts.interactive) {
+      out += '<rect class="stamp-hit" x="0" y="0" width="' + W + '" height="' + H + '" fill="#000" fill-opacity="0.001"/>';
+    }
+    var cls = 'stamp-svg' + (opts.interactive ? ' interactive' : '');
+    return '<svg class="' + cls + '" data-stamp="' + key + '" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(def.title + ' 우표') + '">' + out + '</svg>';
+  }
+
+  function exportStampSVG(key) {
+    return stampSVG(key, { interactive: false }).replace('<svg ', '<svg width="640" height="480" ');
+  }
+
+  function snowflakeInline(size, color) {
+    size = size || 14; color = color || '#B3925A';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="-8 -8 16 16" aria-hidden="true" style="vertical-align:middle"><g stroke="' + color + '" stroke-width="1.3" stroke-linecap="round" fill="none"><line x1="0" y1="-6" x2="0" y2="6"/><line x1="-5.2" y1="-3" x2="5.2" y2="3"/><line x1="-5.2" y1="3" x2="5.2" y2="-3"/><line x1="-2" y1="-4.8" x2="-3.2" y2="-2.9"/><line x1="2" y1="-4.8" x2="3.2" y2="-2.9"/><line x1="-2" y1="4.8" x2="-3.2" y2="2.9"/><line x1="2" y1="4.8" x2="3.2" y2="2.9"/></g></svg>';
+  }
+
+  function littleSceneSVG() {
+    return '<svg class="snowhill" viewBox="0 0 260 44" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      '<path d="M0 30 Q60 14 130 26 T260 22 L260 44 L0 44 Z" fill="#DCEAF0"/>' +
+      '<path d="M0 36 Q70 24 140 34 T260 30 L260 44 L0 44 Z" fill="#FFFFFF"/>' +
+      '<g transform="translate(58 34)"><polygon points="0,-22 9,-7 -9,-7" fill="#4E6E5D"/><polygon points="0,-13 12,4 -12,4" fill="#3E5949"/><polygon points="0,-22 5,-14 -5,-14" fill="#FFFFFF" opacity=".9"/></g>' +
+      '<g transform="translate(202 34)"><polygon points="0,-20 8,-6 -8,-6" fill="#4E6E5D"/><polygon points="0,-12 11,4 -11,4" fill="#3E5949"/><polygon points="0,-20 4,-13 -4,-13" fill="#FFFFFF" opacity=".9"/></g>' +
+      '<path d="M130 30 C124 22 112 25 114 32 C116 38 130 42 130 42 C130 42 144 38 146 32 C148 25 136 22 130 30 Z" fill="#8C3B3B"/>' +
+      '</svg>';
+  }
+
+  function postmarkSVG() {
+    return '<svg viewBox="0 0 64 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#8C3B3B"><circle cx="23" cy="30" r="18.5" stroke-width="1.6"/><circle cx="23" cy="30" r="14" stroke-width="1" stroke-dasharray="2.2 2.2"/><path d="M45 24 q6 -4 12 0 M45 30 q6 -4 12 0 M45 36 q6 -4 12 0" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(23 30)" stroke="#8C3B3B" stroke-width="1.2" fill="none"><line x1="0" y1="-8" x2="0" y2="8"/><line x1="-6.9" y1="-4" x2="6.9" y2="4"/><line x1="-6.9" y1="4" x2="6.9" y2="-4"/><line x1="-2.6" y1="-6.4" x2="-4.3" y2="-4"/><line x1="2.6" y1="-6.4" x2="4.3" y2="-4"/><line x1="-2.6" y1="6.4" x2="-4.3" y2="4"/><line x1="2.6" y1="6.4" x2="4.3" y2="4"/></g></svg>';
+  }
+
+  function houseIconSVG(s) {
+    return '<svg class="shop-icon" viewBox="0 0 60 50" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<rect x="8" y="20" width="44" height="25" rx="2" fill="' + s.wall + '"/>' +
+      '<polygon points="4,22 30,5 56,22" fill="' + s.roof + '"/>' +
+      '<polygon points="8,20 30,6 52,20 47,20 30,10 13,20" fill="#FFFFFF" opacity=".85"/>' +
+      '<rect x="24" y="28" width="12" height="17" rx="1.5" fill="' + s.roof + '"/>' +
+      '<rect x="11" y="27" width="10" height="9" rx="1" fill="#FFF3C4" stroke="' + s.roof + '" stroke-width="1"/>' +
+      '<rect x="39" y="27" width="10" height="9" rx="1" fill="#FFF3C4" stroke="' + s.roof + '" stroke-width="1"/>' +
+      '<circle cx="30" cy="15" r="8.2" fill="#FFFDF5" stroke="' + s.roof + '" stroke-width="1.2"/>' +
+      '<text x="30" y="15.3" text-anchor="middle" dominant-baseline="central" font-size="9.5">' + s.icon + '</text>' +
+      '</svg>';
+  }
+
+  /* ==========================================================================
+     점수 계산
+     ========================================================================== */
+  function stampComplete(key) {
+    if (!state) return false;
+    var st = state.act3.stamps[key];
+    if (!st || !st.notes.length) return false;
+    var steps = st.notes.slice().sort(function (a, b) { return a.slot - b.slot; }).map(function (n) { return n.step; });
+    var target = STAMP_DEFS[key].targets[state.level];
+    if (steps.length !== target.length) return false;
+    for (var i = 0; i < target.length; i++) { if (steps[i] !== target[i]) return false; }
+    return true;
+  }
+  function anyStampComplete() {
+    for (var i = 0; i < STAMP_ORDER.length; i++) { if (stampComplete(STAMP_ORDER[i])) return true; }
+    return false;
+  }
+  function repHasNotes() {
+    if (!state || !state.act3.rep) return false;
+    var st = state.act3.stamps[state.act3.rep];
+    return !!(st && st.notes.length > 0);
+  }
+  function pickRep() {
+    var i, complete = [], withNotes = [];
+    for (i = 0; i < STAMP_ORDER.length; i++) {
+      if (stampComplete(STAMP_ORDER[i])) complete.push(STAMP_ORDER[i]);
+    }
+    if (complete.length) return complete[complete.length - 1];
+    for (i = 0; i < STAMP_ORDER.length; i++) {
+      if (state.act3.stamps[STAMP_ORDER[i]].notes.length > 0) withNotes.push(STAMP_ORDER[i]);
+    }
+    if (state.act3.stamps[state.act3.current].notes.length > 0) return state.act3.current;
+    return withNotes.length ? withNotes[withNotes.length - 1] : '';
+  }
+
+  function calcScores() {
+    var lvl = state.level;
+    var mails = ACT1_DATA[lvl];
+    var act1 = 0, act1Max = 0, act1Done = true;
+    state.act1.forEach(function (a, i) {
+      var m = mails[i];
+      act1Max += m.steps.length;
+      var allOk = a.graded;
+      a.ans.forEach(function (v, j) {
+        var ok = (v !== null && v === nameIdx(m.steps[j]));
+        if (a.graded && ok) act1++;
+        if (!ok) allOk = false;
+      });
+      if (!allOk) act1Done = false;
+    });
+
+    var act2 = 0, act2Max = 12, act2Done = false;
+    if (state.act2.graded) {
+      var corr = act2Correct(lvl);
+      state.act2.boxes.forEach(function (b, i) {
+        ['type', 'note', 'beats', 'zip'].forEach(function (f) {
+          if (b[f] !== null && b[f] === corr[i][f]) act2++;
+        });
+      });
+      act2Done = (act2 === act2Max);
+    }
+
+    var act3Done = anyStampComplete();
+    var act3Score = act3Done ? 10 : 0;
+
+    var act4 = 0, act4Max = 9, act4Done = false;
+    if (state.act4.graded) {
+      TARGET_ROUTE.forEach(function (k, i) {
+        if (state.act4.route[i] === k) act4 += 3;
+      });
+      act4Done = (act4 === act4Max);
+    }
+
+    var to = (state.act5.to || '').trim();
+    var body = (state.act5.body || '').trim();
+    var from = (state.act5.from || '').trim();
+    var stampOk = repHasNotes();
+    var act5 = (to ? 1 : 0) + (body ? 2 : 0) + (from ? 1 : 0) + (stampOk ? 1 : 0);
+    var act5Max = 5;
+    var letterDone = !!(to && body && from && stampOk);
+
+    var routeText = state.act4.route.map(function (k) { var s = shopByKey(k); return s ? s.name : ''; }).join(' → ');
+    var total = act1 + act2 + act3Score + act4 + act5;
+    var max = act1Max + act2Max + 10 + act4Max + act5Max;
+
+    return {
+      act1: act1, act1Max: act1Max, act1Done: act1Done,
+      act2: act2, act2Max: act2Max, act2Done: act2Done,
+      act3Done: act3Done, act3: act3Score, act3Max: 10,
+      act4: act4, act4Max: act4Max, act4Done: act4Done, routeText: routeText,
+      act5: act5, act5Max: act5Max, letterDone: letterDone,
+      repLabel: repHasNotes() ? STAMP_DEFS[state.act3.rep].title : '',
+      total: total, max: max
+    };
+  }
+
+  function updateTopbar() {
+    if (!state) return;
+    var sc = calcScores();
+    els.tbName.textContent = state.name;
+    els.tbLevel.textContent = state.level;
+    els.tbLevel.className = 'lv-badge' + (state.level === 'HARD' ? ' hard' : '');
+    els.tbStepNo.textContent = pad2(state.current + 1);
+    els.tbStepName.textContent = ACT_NAMES[state.current];
+    els.tbScore.textContent = sc.total + ' / ' + sc.max + '점';
+    els.progressFill.style.width = ((state.current + 1) / 5 * 100) + '%';
+
+    var doneFlags = [sc.act1Done, sc.act2Done, sc.act3Done, sc.act4Done, sc.letterDone];
+    var html = '';
+    for (var i = 0; i < 5; i++) {
+      html += '<button type="button" class="step-dot' + (i === state.current ? ' current' : '') + (doneFlags[i] ? ' done' : '') + '" data-step="' + i + '" aria-label="' + ACT_NAMES[i] + '로 이동">' +
+        '<span class="dot">' + (doneFlags[i] ? '✓' : (i + 1)) + '</span>' +
+        '<span class="dot-label">' + STEP_SHORT[i] + '</span></button>';
+    }
+    els.stepper.innerHTML = html;
+
+    els.btnPrev.style.visibility = state.current === 0 ? 'hidden' : 'visible';
+    els.btnNext.textContent = state.current === 4 ? '결과 제출하고 완료하기' : '다음 활동 →';
+    els.screenApp.classList.toggle('level-hard', state.level === 'HARD');
+    els.padOverlay.classList.toggle('level-hard', state.level === 'HARD');
+  }
+
+  /* ==========================================================================
+     화면 전환 / 활동 이동
+     ========================================================================== */
+  function setScreen(name) {
+    els.screenCover.hidden = name !== 'cover';
+    els.screenApp.hidden = name !== 'app';
+    els.screenDone.hidden = name !== 'done';
+    document.body.classList.toggle('snow-on', name !== 'app');
+    document.body.classList.toggle('on-cover', name === 'cover');
+    window.scrollTo(0, 0);
+  }
+
+  function goAct(i) {
+    if (!state) return;
+    i = Math.max(0, Math.min(4, i));
+    state.current = i;
+    els.actEls.forEach(function (el, idx) { el.hidden = idx !== i; });
+    if (i === 2) renderAct3();
+    if (i === 3) {
+      refreshAct4();
+      window.requestAnimationFrame(function () { setTimeout(drawRoute, 30); });
+    }
+    if (i === 4) refreshAct5();
+    updateTopbar();
+    window.scrollTo(0, 0);
+  }
+
+  function buildAllForState() {
+    renderAct1();
+    buildAct2();
+    buildAct3();
+    buildAct4();
+    syncAct5Inputs();
+    refreshAct5();
+    updateTopbar();
+  }
+
+  function enterApp() {
+    setScreen('app');
+    buildAllForState();
+    goAct(0);
+  }
+
+  /* ==========================================================================
+     표지 (Cover)
+     ========================================================================== */
+  function selectCoverLevel(lv) {
+    coverLevel = lv === 'HARD' ? 'HARD' : 'EASY';
+    qsa('.level-card').forEach(function (c) {
+      var on = c.getAttribute('data-level') === coverLevel;
+      c.classList.toggle('selected', on);
+      c.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+
+  function wireCover() {
+    qsa('.level-card').forEach(function (c) {
+      c.addEventListener('click', function () { selectCoverLevel(c.getAttribute('data-level')); });
+    });
+    function tryStart() {
+      var nm = els.coverName.value.trim();
+      if (!nm) {
+        els.coverErr.hidden = false;
+        els.coverName.focus();
+        return;
+      }
+      els.coverErr.hidden = true;
+      state = freshState(nm, els.coverGrade.value.trim(), coverLevel);
+      enterApp();
+    }
+    els.btnStart.addEventListener('click', tryStart);
+    els.coverName.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); els.coverGrade.focus(); } });
+    els.coverGrade.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryStart(); } });
+    els.coverName.addEventListener('input', function () { els.coverErr.hidden = true; });
+  }
+
+  /* ==========================================================================
+     눈송이
+     ========================================================================== */
+  function buildSnow() {
+    var layer = byId('snowLayer');
+    var chars = ['❄', '❅', '❆'];
+    var html = '';
+    for (var i = 0; i < 20; i++) {
+      var left = Math.random() * 100;
+      var size = 9 + Math.random() * 12;
+      var dur = 10 + Math.random() * 11;
+      var delay = -Math.random() * dur;
+      var drift = Math.random() * 80 - 40;
+      var op = 0.3 + Math.random() * 0.45;
+      html += '<i style="left:' + left.toFixed(1) + '%;font-size:' + size.toFixed(1) + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + delay.toFixed(1) + 's;--drift:' + drift.toFixed(0) + 'px;opacity:' + op.toFixed(2) + '">' + chars[i % 3] + '</i>';
+    }
+    layer.innerHTML = html;
+  }
+
+  /* ==========================================================================
+     Activity 01 — 음악 우편번호 해독
+     ========================================================================== */
+  function initDecode() {
+    var html = '';
+    for (var i = 0; i < 7; i++) {
+      html += '<div class="dec-cell"><span class="dec-ko">' + KO[i] + '</span><span class="dec-num">' + (i + 1) + '</span></div>';
+    }
+    els.decodeGrid.innerHTML = html;
+    els.decodeToggle.addEventListener('click', function () {
+      var open = els.decodeBody.hidden;
+      els.decodeBody.hidden = !open;
+      els.decodeState.textContent = open ? '접기 ▲' : '펼치기 ▼';
+      els.decodeToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  function renderAct1() {
+    var lvl = state.level;
+    var data = ACT1_DATA[lvl];
+    var html = '';
+    data.forEach(function (m, i) {
+      var a = state.act1[i];
+      var notes = m.steps.map(function (step) { return { step: step, type: m.noteType }; });
+      var statuses = a.ans.map(function (ans, j) {
+        if (!a.graded) return null;
+        return ans === nameIdx(m.steps[j]) ? 'ok' : 'bad';
+      });
+      var svg = staffSVG({
+        clef: m.clef, notes: notes, noteType: m.noteType, statuses: statuses,
+        aria: 'MAIL ' + (i + 1) + ' 오선지 악보'
+      });
+      var cells = '';
+      m.steps.forEach(function (step, j) {
+        var ans = a.ans[j];
+        var cls = 'note-btn' + (ans !== null ? ' filled' : '');
+        if (a.graded) cls += (statuses[j] === 'ok' ? ' ok' : ' bad');
+        cells += '<button type="button" class="' + cls + '" data-mail="' + i + '" data-note="' + j + '" aria-label="MAIL ' + (i + 1) + ' ' + (j + 1) + '번째 음표 계이름">' +
+          '<span class="ko-box">' + (ans !== null ? KO[ans] : '?') + '</span>' +
+          '<span class="num-box">' + (ans !== null ? (ans + 1) : '–') + '</span></button>';
+      });
+      var allCorrect = a.graded && statuses.every(function (s) { return s === 'ok'; });
+      var cardCls = 'mail-card' + (allCorrect ? ' graded-ok' : '');
+      var result = '';
+      if (a.graded) {
+        if (allCorrect) {
+          result = '<div class="mail-result ok">🎉 정답이에요! 우편번호 <strong>' + m.zip + '</strong> → <strong>' + m.shop + '</strong></div>';
+        } else {
+          var wrongList = [];
+          m.steps.forEach(function (step, j) {
+            if (statuses[j] === 'bad') {
+              wrongList.push('<li>💡 ' + (j + 1) + '번째 음표는 <strong>' + describeStep(m.clef, step) + '</strong>에 있어요.</li>');
+            }
+          });
+          var correctCnt = statuses.filter(function (s) { return s === 'ok'; }).length;
+          result = '<div class="mail-result bad">아직 <strong>' + m.steps.length + '개 중 ' + correctCnt + '개</strong> 맞았어요. 빨간 음표를 다시 골라 보세요.' +
+            (a.hint ? '<ul class="hint-list">' + wrongList.join('') + '</ul>' : '') + '</div>';
+        }
+      }
+      html += '<article class="' + cardCls + '" data-mail="' + i + '">' +
+        '<div class="mail-head"><span class="mail-label">MAIL 0' + (i + 1) + '</span>' + (allCorrect ? '<span class="mail-done">✓ 완성</span>' : '') + '</div>' +
+        '<div class="staff-wrap">' + svg + '</div>' +
+        '<div class="note-grid" style="grid-template-columns:repeat(' + m.steps.length + ',1fr)">' + cells + '</div>' +
+        '<div class="mail-actions">' +
+          '<button type="button" class="btn btn-primary btn-check" data-mail="' + i + '">채점하기</button>' +
+          (a.graded && !allCorrect ? '<button type="button" class="btn btn-ghost btn-hint" data-mail="' + i + '">' + (a.hint ? '힌트 숨기기' : '힌트 보기') + '</button>' : '') +
+        '</div>' + result + '</article>';
+    });
+    els.mailList.innerHTML = html;
+  }
+
+  function gradeMail(i) {
+    var a = state.act1[i];
+    var allNull = a.ans.every(function (v) { return v === null; });
+    if (allNull) { toast('먼저 음표를 눌러 계이름을 골라 주세요.'); return; }
+    a.graded = true;
+    a.hint = false;
+    renderAct1();
+    updateTopbar();
+    if (a.ans.every(function (v, j) { return v === nameIdx(ACT1_DATA[state.level][i].steps[j]); })) {
+      toast('정답! 우편번호 ' + ACT1_DATA[state.level][i].zip + ' → ' + ACT1_DATA[state.level][i].shop);
+    }
+  }
+
+  function openPad(mailIdx, noteIdx) {
+    padTarget = { mail: mailIdx, note: noteIdx };
+    var m = ACT1_DATA[state.level][mailIdx];
+    var cur = state.act1[mailIdx].ans[noteIdx];
+    els.padTitle.textContent = 'MAIL 0' + (mailIdx + 1) + ' · ' + (noteIdx + 1) + '번째 음표';
+    els.padSub.textContent = '이 음표의 계이름을 골라 주세요. (고르면 숫자 우편번호도 함께 바뀌어요)';
+    var html = '';
+    for (var k = 0; k < 7; k++) {
+      html += '<button type="button" class="pad-btn' + (cur === k ? ' selected' : '') + '" data-k="' + k + '"><span>' + KO[k] + '</span><small>' + (k + 1) + '</small></button>';
+    }
+    els.padGrid.innerHTML = html;
+    lastFocus = document.activeElement;
+    els.padOverlay.hidden = false;
+  }
+  function closePad() {
+    els.padOverlay.hidden = true;
+    padTarget = null;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  function wireAct1() {
+    els.mailList.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button') : null;
+      if (!btn) return;
+      var mailIdx = parseInt(btn.getAttribute('data-mail'), 10);
+      if (btn.classList.contains('note-btn')) {
+        openPad(mailIdx, parseInt(btn.getAttribute('data-note'), 10));
+      } else if (btn.classList.contains('btn-check')) {
+        gradeMail(mailIdx);
+      } else if (btn.classList.contains('btn-hint')) {
+        state.act1[mailIdx].hint = !state.act1[mailIdx].hint;
+        renderAct1();
+      }
+    });
+
+    els.padGrid.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.pad-btn') : null;
+      if (!b || !padTarget) return;
+      var k = parseInt(b.getAttribute('data-k'), 10);
+      var mt = padTarget;
+      var a = state.act1[mt.mail];
+      if (a.ans[mt.note] !== k) {
+        a.ans[mt.note] = k;
+        a.graded = false;
+        a.hint = false;
+      }
+      els.padOverlay.hidden = true;
+      padTarget = null;
+      renderAct1();
+      updateTopbar();
+    });
+    els.padClose.addEventListener('click', closePad);
+    els.padOverlay.addEventListener('click', function (e) { if (e.target === els.padOverlay) closePad(); });
+  }
+
+  /* ==========================================================================
+     Activity 02 — 음악 우편물 분류
+     ========================================================================== */
+  function selField(field, label, options, value) {
+    var o = '<option value="">선택</option>';
+    options.forEach(function (v) {
+      o += '<option value="' + esc(v) + '"' + (value === v ? ' selected' : '') + '>' + esc(v) + '</option>';
+    });
+    return '<label class="sel-field" data-field="' + field + '"><span>' + label + '</span><select data-f="' + field + '" aria-label="' + label + '">' + o + '</select></label>';
+  }
+
+  function buildAct2() {
+    var lvl = state.level;
+    var mails = ACT1_DATA[lvl];
+    var zipOpts = [mails[0].zip, mails[1].zip, mails[2].zip];
+    var typeOpts = ['일반편지', '등기우편', '특급우편'];
+    var noteOpts = ['온음표', '2분음표', '4분음표'];
+    var beatOpts = ['4박자', '2박자', '1박자'];
+    var html = '';
+    for (var b = 0; b < 3; b++) {
+      var st = state.act2.boxes[b];
+      html += '<article class="sort-box" data-box="' + b + '">' +
+        '<div class="sort-head"><span class="sort-no">분류함 ' + (b + 1) + '</span><span class="sort-state" data-state></span></div>' +
+        '<div class="sort-main">' +
+          '<div class="sort-icon">' + noteIconSVG(ACT2_BOX_ICONS[b]) + '</div>' +
+          '<div class="sort-fields">' +
+            selField('type', '분류함 이름', typeOpts, st.type) +
+            selField('note', '음표 이름', noteOpts, st.note) +
+            '<div class="sel-row">' +
+              selField('beats', '박자', beatOpts, st.beats) +
+              selField('zip', '우편번호', zipOpts, st.zip) +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sort-answer" data-answer hidden></div>' +
+      '</article>';
+    }
+    els.sortBoxes.innerHTML = html;
+    els.sortResult.hidden = true;
+    els.sortResult.className = 'result-banner';
+    els.sortResult.innerHTML = '';
+    refreshAct2();
+  }
+
+  function refreshAct2() {
+    var corr = act2Correct(state.level);
+    var graded = state.act2.graded;
+    var totalOk = 0;
+    qsa('.sort-box', els.sortBoxes).forEach(function (box) {
+      var b = parseInt(box.getAttribute('data-box'), 10);
+      var st = state.act2.boxes[b];
+      var boxAllOk = true;
+      ['type', 'note', 'beats', 'zip'].forEach(function (f) {
+        var wrap = box.querySelector('.sel-field[data-field="' + f + '"]');
+        wrap.classList.remove('ok', 'bad');
+        if (graded) {
+          var ok = (st[f] !== null && st[f] === corr[b][f]);
+          wrap.classList.add(ok ? 'ok' : 'bad');
+          if (ok) totalOk++; else boxAllOk = false;
+        }
+      });
+      var ansEl = box.querySelector('[data-answer]');
+      var stateEl = box.querySelector('[data-state]');
+      if (graded) {
+        stateEl.textContent = boxAllOk ? '✓ 정답' : '✗ 다시 확인';
+        stateEl.style.color = boxAllOk ? '#3E7A5A' : '#B54747';
+        ansEl.hidden = boxAllOk;
+        if (!boxAllOk) ansEl.innerHTML = '정답: <b>' + corr[b].type + '</b> · <b>' + corr[b].note + '</b> · <b>' + corr[b].beats + '</b> · <b>' + corr[b].zip + '</b>';
+      } else {
+        stateEl.textContent = '';
+        ansEl.hidden = true;
+        ansEl.innerHTML = '';
+      }
+    });
+    var res = els.sortResult;
+    if (graded) {
+      res.hidden = false;
+      res.className = 'result-banner ' + (totalOk === 12 ? 'ok' : 'bad');
+      res.innerHTML = totalOk === 12
+        ? '🎉 분류 완성! 세 분류함을 모두 바르게 찾았어요.'
+        : '아직 <strong>' + totalOk + ' / 12칸</strong>이 맞았어요. 색이 다른 칸을 다시 골라 보세요.';
+    } else {
+      res.hidden = true;
+      res.className = 'result-banner';
+      res.innerHTML = '';
+    }
+  }
+
+  function wireAct2() {
+    els.sortBoxes.addEventListener('change', function (e) {
+      var sel = e.target;
+      if (!sel || sel.tagName !== 'SELECT') return;
+      var box = sel.closest ? sel.closest('.sort-box') : null;
+      if (!box) return;
+      var b = parseInt(box.getAttribute('data-box'), 10);
+      var f = sel.getAttribute('data-f');
+      state.act2.boxes[b][f] = sel.value ? sel.value : null;
+      state.act2.graded = false;
+      refreshAct2();
+      updateTopbar();
+    });
+    els.btnSortCheck.addEventListener('click', function () {
+      var filled = 0;
+      state.act2.boxes.forEach(function (b) {
+        ['type', 'note', 'beats', 'zip'].forEach(function (f) { if (b[f]) filled++; });
+      });
+      if (filled < 12) { toast('12칸을 모두 고른 뒤 확인해 주세요.'); return; }
+      state.act2.graded = true;
+      refreshAct2();
+      updateTopbar();
+    });
+  }
+
+  /* ==========================================================================
+     Activity 03 — 나만의 음악 우표
+     ========================================================================== */
+  function stampStatusText(key) {
+    var def = STAMP_DEFS[key];
+    var st = state.act3.stamps[key];
+    var target = def.targets[state.level];
+    if (stampComplete(key)) return '🎉 우표 완성! 순서와 높이가 보기와 똑같아요.';
+    if (!st.notes.length) return '아직 우표가 비어 있어요. 오선지를 눌러 ' + def.noteLabel + ' ' + target.length + '개를 찍어 보세요.';
+    var extra = st.last ? (' · 방금 찍은 음: ' + koOfStep(st.last.step) + ' (' + describeStep(def.clef, st.last.step) + ')') : '';
+    return '음표를 ' + st.notes.length + '개 찍었어요. (필요한 음표 ' + target.length + '개)' + extra;
+  }
+
+  function repLabelText() {
+    if (repHasNotes()) {
+      return '지금 대표 우표: ' + STAMP_DEFS[state.act3.rep].title + (stampComplete(state.act3.rep) ? ' (완성!)' : ' (연습 중)') + ' — Activity 05 봉투에 붙어요.';
+    }
+    return '우표에 음표를 찍으면 대표 우표가 되어 Activity 05 봉투에 붙어요.';
+  }
+
+  function buildAct3() {
+    var tabs = '';
+    STAMP_ORDER.forEach(function (k) {
+      var d = STAMP_DEFS[k];
+      tabs += '<button type="button" class="stamp-tab" data-stamp="' + k + '" role="tab">' + d.short + '<small>' + d.noteLabel + ' · ' + d.beats + '</small><span class="tab-check">✓</span></button>';
+    });
+    els.stampTabs.innerHTML = tabs;
+    renderAct3();
+  }
+
+  function renderAct3() {
+    var cur = state.act3.current;
+    var def = STAMP_DEFS[cur];
+    var st = state.act3.stamps[cur];
+    var sw = SWATCHES[st.color % SWATCHES.length];
+    qsa('.stamp-tab', els.stampTabs).forEach(function (btn) {
+      var k = btn.getAttribute('data-stamp');
+      btn.classList.toggle('active', k === cur);
+      btn.classList.toggle('complete', stampComplete(k));
+      btn.setAttribute('aria-selected', k === cur ? 'true' : 'false');
+    });
+    els.act3Desc.textContent = state.level === 'EASY'
+      ? '왼쪽 보기 악보와 똑같이 음표를 그린 후, 우표를 예쁘게 꾸며 나만의 음악 우표를 만들어 보세요.'
+      : '계이름과 음표의 종류에 맞게 그린 후, 우표를 예쁘게 꾸며 나만의 음악 우표를 만들어 보세요.';
+
+    var target = def.targets[state.level];
+    var refHtml = '';
+    if (state.level === 'EASY') {
+      var notes = target.map(function (step) { return { step: step }; });
+      var labels = target.map(function (step) { return koOfStep(step); });
+      refHtml = '<div class="ref-box"><div class="ref-title">보기</div>' +
+        staffSVG({ clef: def.clef, notes: notes, noteType: def.noteType, labels: labels, width: 360, height: 138, topY: 44, spacing: 13, xLeft: 60, xRight: 350, aria: def.title + ' 보기 악보' }) +
+        '</div>';
+    } else {
+      var names = target.map(function (step, idx) {
+        return '<div class="hard-note"><span class="n">' + (idx + 1) + '</span><span>' + smartLabel(step) + '</span></div>';
+      }).join('');
+      refHtml = '<div class="ref-box"><div class="ref-title">기보할 계이름 (1 → 4 순서대로)</div><div class="hard-notes">' + names + '</div></div>';
+    }
+
+    var swatches = SWATCHES.map(function (s, i) {
+      return '<button type="button" class="swatch' + (i === st.color ? ' selected' : '') + '" data-color="' + i + '" style="background:' + s.main + '" aria-label="우표 테두리 색 ' + (i + 1) + '"></button>';
+    }).join('');
+    var stickers = STICKERS.map(function (em) {
+      return '<button type="button" class="sticker-btn' + (state.act3.selectedSticker === em ? ' selected' : '') + '" data-sticker="' + em + '" aria-label="스티커 ' + em + '">' + em + '</button>';
+    }).join('');
+    var complete = stampComplete(cur);
+    var editorHtml = refHtml +
+      '<div class="hint-line">' + (state.level === 'EASY'
+        ? '보기와 같은 높이·순서로, 오선지를 톡톡 눌러 음표를 찍어요. (음표를 다시 누르면 지워져요)'
+        : '계이름을 보고 알맞은 높이를 찾아, 오선지를 톡톡 눌러 음표를 찍어요. (음표를 다시 누르면 지워져요)') + '</div>' +
+      '<div class="stamp-card" style="--accent:' + sw.main + ';--accent-deep:' + sw.deep + ';--accent-soft:' + sw.soft + ';--accent-ink:' + sw.ink + '">' +
+        '<div class="stamp-head"><span>' + def.title + '</span><small>' + def.noteLabel + ' · ' + def.beats + '</small></div>' +
+        '<div class="stamp-holder">' + stampSVG(cur, { interactive: true }) + '</div>' +
+        '<div class="stamp-status' + (complete ? ' ok' : '') + '">' + stampStatusText(cur) + '</div>' +
+        '<div class="tool-group"><div class="tool-label">우표 테두리 색</div><div class="swatches">' + swatches + '</div></div>' +
+        '<div class="tool-group"><div class="tool-label">겨울 스티커 — ' + (state.act3.selectedSticker ? '오선지를 누르면 붙어요 (다시 누르면 해제)' : '하나를 고른 뒤 오선지를 눌러 붙이기') + '</div><div class="stickers">' + stickers + '</div></div>' +
+        '<div class="stamp-tools">' +
+          '<button type="button" class="btn btn-ghost" id="btnUndoNote">↩ 마지막 음표</button>' +
+          '<button type="button" class="btn btn-ghost" id="btnClearStickers">스티커 지우기</button>' +
+          '<button type="button" class="btn btn-ghost" id="btnClearStamp">우표 지우기</button>' +
+        '</div>' +
+        '<div class="rep-line">' + repLabelText() + '</div>' +
+      '</div>';
+    els.stampEditor.innerHTML = editorHtml;
+  }
+
+  function afterStampEdit() {
+    var cur = state.act3.current;
+    var curSt = state.act3.stamps[cur];
+    if (stampComplete(cur)) {
+      state.act3.rep = cur;
+    } else if (curSt.notes.length > 0) {
+      var rep = state.act3.rep;
+      if (!rep || rep === cur || !stampComplete(rep)) state.act3.rep = cur;
+    } else if (state.act3.rep === cur) {
+      state.act3.rep = pickRep();
+    }
+    renderAct3();
+    updateTopbar();
+  }
+
+  function onStampTap(e) {
+    var svg = e.target.closest ? e.target.closest('svg.stamp-svg') : null;
+    if (!svg) return;
+    var cur = state.act3.current;
+    var st = state.act3.stamps[cur];
+    var def = STAMP_DEFS[cur];
+    var rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var x = (e.clientX - rect.left) / rect.width * 320;
+    var y = (e.clientY - rect.top) / rect.height * 240;
+
+    if (state.act3.selectedSticker) {
+      var sx = Math.min(298, Math.max(22, x));
+      var sy = Math.min(224, Math.max(20, y));
+      st.stickers.push({ x: Math.round(sx), y: Math.round(sy), emoji: state.act3.selectedSticker, size: 24 });
+      afterStampEdit();
+      return;
+    }
+
+    if (y > 172 || y < 20) { toast('오선지(줄) 위를 눌러 음표를 찍어 주세요.'); return; }
+    var sp = 18, bottomY = 124;
+    var bottomStep = def.clef === 'treble' ? 2 : -10;
+    var step = Math.round((bottomY - y) / (sp / 2)) + bottomStep;
+    var tgt = def.targets[state.level];
+    var lo = Math.min.apply(null, tgt) - 2;
+    var hi = Math.max.apply(null, tgt) + 2;
+    step = Math.max(lo, Math.min(hi, step));
+    var slotW = (272 - 86) / 6;
+    var slot = Math.floor((x - 86) / slotW);
+    if (slot < 0) slot = 0;
+    if (slot > 5) slot = 5;
+    var existing = -1;
+    for (var i = 0; i < st.notes.length; i++) { if (st.notes[i].slot === slot) { existing = i; break; } }
+    if (existing >= 0) {
+      st.notes.splice(existing, 1);
+      st.last = null;
+      if (!st.notes.length && state.act3.rep === cur) state.act3.rep = pickRep();
+    } else {
+      if (st.notes.length >= 6) { toast('음표는 6개까지 찍을 수 있어요.'); return; }
+      state.act3.seq += 1;
+      st.notes.push({ slot: slot, step: step, seq: state.act3.seq });
+      st.last = { step: step, slot: slot };
+    }
+    afterStampEdit();
+  }
+
+  function wireAct3() {
+    els.stampTabs.addEventListener('click', function (e) {
+      var tab = e.target.closest ? e.target.closest('.stamp-tab') : null;
+      if (!tab) return;
+      state.act3.current = tab.getAttribute('data-stamp');
+      state.act3.selectedSticker = null;
+      if (!repHasNotes() && state.act3.stamps[state.act3.current].notes.length > 0) state.act3.rep = state.act3.current;
+      renderAct3();
+      updateTopbar();
+    });
+    els.stampEditor.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.closest && t.closest('svg.stamp-svg')) { onStampTap(e); return; }
+      var sw = t.closest ? t.closest('.swatch') : null;
+      if (sw) {
+        state.act3.stamps[state.act3.current].color = parseInt(sw.getAttribute('data-color'), 10);
+        renderAct3();
+        return;
+      }
+      var sk = t.closest ? t.closest('.sticker-btn') : null;
+      if (sk) {
+        var em = sk.getAttribute('data-sticker');
+        state.act3.selectedSticker = (state.act3.selectedSticker === em) ? null : em;
+        renderAct3();
+        return;
+      }
+      var cur = state.act3.current;
+      var st = state.act3.stamps[cur];
+      if (t.closest && t.closest('#btnUndoNote')) {
+        if (!st.notes.length) { toast('지울 음표가 없어요.'); return; }
+        var maxSeq = -1, maxIdx = 0;
+        for (var i = 0; i < st.notes.length; i++) { if (st.notes[i].seq > maxSeq) { maxSeq = st.notes[i].seq; maxIdx = i; } }
+        st.notes.splice(maxIdx, 1);
+        st.last = null;
+        if (!st.notes.length && state.act3.rep === cur) state.act3.rep = pickRep();
+        afterStampEdit();
+        return;
+      }
+      if (t.closest && t.closest('#btnClearStickers')) {
+        st.stickers = [];
+        if (state.act3.selectedSticker) state.act3.selectedSticker = null;
+        afterStampEdit();
+        return;
+      }
+      if (t.closest && t.closest('#btnClearStamp')) {
+        st.notes = [];
+        st.stickers = [];
+        st.last = null;
+        state.act3.selectedSticker = null;
+        if (state.act3.rep === cur) state.act3.rep = pickRep();
+        afterStampEdit();
+        return;
+      }
+    });
+  }
+
+  /* ==========================================================================
+     Activity 04 — 눈꽃 마을 우편 배달
+     ========================================================================== */
+  function buildAct4() {
+    var lvl = state.level;
+    var html = '';
+    SHOPS.forEach(function (s) {
+      html += '<button type="button" class="shop" data-shop="' + s.key + '" aria-label="' + s.name + ' 우편번호 ' + s.zip[lvl] + '">' +
+        houseIconSVG(s) +
+        '<span class="shop-name">' + s.name + '</span>' +
+        '<span class="shop-zip">' + s.zip[lvl] + '</span>' +
+        '<span class="shop-badge" data-badge></span>' +
+      '</button>';
+    });
+    els.shopsGrid.innerHTML = html;
+    refreshAct4();
+  }
+
+  function smoothPath(p) {
+    if (p.length < 2) return '';
+    if (p.length === 2) {
+      var mx = (p[0].x + p[1].x) / 2, my = (p[0].y + p[1].y) / 2;
+      return 'M' + fmt(p[0].x) + ' ' + fmt(p[0].y) + ' Q' + fmt(mx) + ' ' + fmt(my - 20) + ' ' + fmt(p[1].x) + ' ' + fmt(p[1].y);
+    }
+    var d = 'M' + fmt(p[0].x) + ' ' + fmt(p[0].y);
+    for (var i = 0; i < p.length - 1; i++) {
+      var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ' C' + fmt(c1x) + ' ' + fmt(c1y) + ' ' + fmt(c2x) + ' ' + fmt(c2y) + ' ' + fmt(p2.x) + ' ' + fmt(p2.y);
+    }
+    return d;
+  }
+
+  function drawRoute() {
+    var svg = els.routeLayer;
+    if (!svg || !state) return;
+    var sr = svg.getBoundingClientRect();
+    var W = sr.width, H = sr.height;
+    if (!W || !H) return;
+    svg.setAttribute('viewBox', '0 0 ' + fmt(W) + ' ' + fmt(H));
+    var po = els.postOffice.getBoundingClientRect();
+    var pts = [{ x: po.left - sr.left + po.width / 2, y: po.top - sr.top + 3 }];
+    state.act4.route.forEach(function (k) {
+      var shop = els.shopsGrid.querySelector('.shop[data-shop="' + k + '"]');
+      if (!shop) return;
+      var badge = shop.querySelector('.shop-badge');
+      var r = badge.getBoundingClientRect();
+      pts.push({ x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height / 2 });
+    });
+    var markup = '';
+    if (pts.length >= 2) markup += '<path class="route-path" d="' + smoothPath(pts) + '"/>';
+    markup += '<circle class="route-start" cx="' + fmt(pts[0].x) + '" cy="' + fmt(pts[0].y) + '" r="4.5"/>';
+    svg.innerHTML = markup;
+  }
+
+  function refreshAct4() {
+    if (!state) return;
+    var route = state.act4.route;
+    var graded = state.act4.graded;
+    qsa('.shop', els.shopsGrid).forEach(function (btn) {
+      var key = btn.getAttribute('data-shop');
+      var idx = route.indexOf(key);
+      var badge = btn.querySelector('.shop-badge');
+      badge.className = 'shop-badge';
+      badge.textContent = '';
+      if (idx >= 0) {
+        badge.classList.add('filled', 's' + idx);
+        badge.textContent = ['①', '②', '③'][idx];
+        if (graded) badge.classList.add(route[idx] === TARGET_ROUTE[idx] ? 'ok' : 'bad');
+      }
+      btn.classList.toggle('picked', idx >= 0);
+    });
+
+    var labels = ['특급우편', '등기우편', '일반편지'];
+    var strip = '';
+    for (var k = 0; k < 3; k++) {
+      var cls = 'mission-chip k' + k + ((route.length === k && !graded) ? ' active' : '') + (route.length > k ? ' done' : '');
+      strip += '<span class="' + cls + '"><span class="mc-no">' + (k + 1) + '</span>' + labels[k] + '</span>';
+      if (k < 2) strip += '<span class="mission-arrow">→</span>';
+    }
+    els.missionStrip.innerHTML = strip;
+
+    if (graded) {
+      els.missionNow.textContent = '배달 결과를 확인해 보세요!';
+    } else if (route.length >= 3) {
+      els.missionNow.textContent = '세 곳을 모두 골랐어요! 아래 [배달 완료 확인]을 눌러 주세요.';
+    } else {
+      els.missionNow.textContent = '지금 배달할 우편: ' + ['①', '②', '③'][route.length] + ' ' + labels[route.length] + ' — 우편번호가 같은 가게를 찾아 터치!';
+    }
+
+    var names = route.map(function (kk) { var s = shopByKey(kk); return s ? s.name : ''; });
+    els.routeText.innerHTML = names.length
+      ? '배달 경로: 우체국 → <b>' + names.join('</b> → <b>') + '</b>'
+      : '배달 경로: <b>눈꽃 음악 우체국</b>에서 출발해요!';
+
+    if (graded) {
+      var okCount = 0;
+      TARGET_ROUTE.forEach(function (t, i) { if (route[i] === t) okCount++; });
+      var allOk = (route.length === 3 && okCount === 3);
+      els.routeResult.hidden = false;
+      els.routeResult.className = 'result-banner ' + (allOk ? 'ok' : 'bad');
+      if (allOk) {
+        els.routeResult.innerHTML = '🎉 배달 완료! ' + TARGET_ROUTE.map(function (t) { return shopByKey(t).name; }).join(' → ') + ' 순서로 정확히 배달했어요.';
+      } else {
+        els.routeResult.innerHTML = '아직 배달 순서가 달라요. (' + (okCount * 3) + ' / 9점)<br><span class="hint-small">힌트: ① 특급우편 = 4분음표 우표의 우편번호 · ② 등기우편 = 2분음표 우표의 우편번호 · ③ 일반편지 = 온음표 우표의 우편번호</span>';
+      }
+    } else {
+      els.routeResult.hidden = true;
+      els.routeResult.className = 'result-banner';
+      els.routeResult.innerHTML = '';
+    }
+    drawRoute();
+  }
+
+  function wireAct4() {
+    els.shopsGrid.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.shop') : null;
+      if (!btn) return;
+      var key = btn.getAttribute('data-shop');
+      var route = state.act4.route;
+      var idx = route.indexOf(key);
+      if (idx >= 0) {
+        route.splice(idx, 1);
+      } else if (route.length < 3) {
+        route.push(key);
+      } else {
+        toast('세 곳을 모두 골랐어요. 바꾸려면 선택한 가게를 다시 눌러 주세요.');
+        return;
+      }
+      state.act4.graded = false;
+      refreshAct4();
+      updateTopbar();
+    });
+    els.btnCheckRoute.addEventListener('click', function () {
+      if (state.act4.route.length < 3) { toast('① ② ③ 세 곳을 모두 고른 뒤 확인해 주세요.'); return; }
+      state.act4.graded = true;
+      refreshAct4();
+      updateTopbar();
+    });
+    els.btnResetRoute.addEventListener('click', function () {
+      state.act4.route = [];
+      state.act4.graded = false;
+      refreshAct4();
+      updateTopbar();
+    });
+    window.addEventListener('resize', function () {
+      if (state && state.current === 3) drawRoute();
+    });
+  }
+
+  /* ==========================================================================
+     Activity 05 — 마음을 담은 음악 편지
+     ========================================================================== */
+  function syncAct5Inputs() {
+    els.letterTo.value = state.act5.to || '';
+    els.letterBody.value = state.act5.body || '';
+    els.letterFrom.value = state.act5.from || '';
+    els.submitErr.hidden = true;
+    els.submitErr.textContent = '';
+    els.btnSubmit.disabled = false;
+    els.btnSubmit.textContent = '결과 제출하고 완료하기';
+  }
+
+  function letterInsideHTML() {
+    var toRaw = (state.act5.to || '').trim();
+    var bodyRaw = (state.act5.body || '').trim();
+    var fromRaw = (state.act5.from || '').trim();
+    return '<div class="letter-paper">' +
+      '<div class="lp-head">' + snowflakeInline(14) + '<span>SNOWFLAKE MUSIC POST</span>' + snowflakeInline(14) + '</div>' +
+      '<div class="lp-to"><span class="lp-label">To.</span><span class="lp-name">' + (toRaw ? esc(toRaw) : '받는 사람') + '</span></div>' +
+      '<div class="lp-body">' + (bodyRaw ? esc(bodyRaw) : '<span class="ph">여기에 편지 내용이 보여요.</span>') + '</div>' +
+      '<div class="lp-from"><span class="lp-label">From.</span><span class="lp-name">' + (fromRaw ? esc(fromRaw) : '보내는 사람') + '</span></div>' +
+      '<div class="lp-foot"><b>HAPPY NEW YEAR</b>' + littleSceneSVG() + '</div>' +
+    '</div>';
+  }
+
+  function letterOutsideHTML() {
+    var toRaw = (state.act5.to || '').trim();
+    var fromRaw = (state.act5.from || '').trim();
+    var stampHtml;
+    if (repHasNotes()) {
+      stampHtml = '<div class="env-stamp">' + stampSVG(state.act3.rep, { interactive: false }) + '</div>';
+    } else {
+      stampHtml = '<div class="env-stamp"><div class="env-stamp-ph">음악 우표<br>붙이는 곳</div></div>';
+    }
+    return '<div class="env-wrap"><div class="env-airmail"><div class="env-inner">' +
+      '<div class="env-top">' +
+        '<div class="env-sender"><div class="env-label">보내는 사람</div><div class="env-line">' + (fromRaw ? esc(fromRaw) : 'From.') + '</div><div class="env-sub">SNOWFLAKE MUSIC POST</div></div>' +
+        stampHtml +
+      '</div>' +
+      '<div class="env-mid">' +
+        '<div class="env-postmark">' + postmarkSVG() + '</div>' +
+        '<div class="env-receiver"><div class="env-label">받는 사람</div><div class="env-line">' + (toRaw ? esc(toRaw) : 'To.') + '</div></div>' +
+      '</div>' +
+      '<div class="env-title">눈꽃 음악 우체국 · ANTO MUSIC ACADEMY</div>' +
+    '</div></div></div>';
+  }
+
+  function refreshAct5() {
+    if (!state) return;
+    qsa('.preview-tab', els.previewTabs).forEach(function (b) {
+      var on = b.getAttribute('data-side') === state.previewSide;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    els.previewStage.innerHTML = state.previewSide === 'outside' ? letterOutsideHTML() : letterInsideHTML();
+    var sc = calcScores();
+    els.letterStatus.textContent = sc.letterDone
+      ? '편지가 완성되었어요! PNG로 저장하거나 결과를 제출해 보세요.'
+      : 'To · 편지 내용 · From · 대표 우표를 모두 채우면 편지가 완성돼요. (비어 있어도 제출은 할 수 있어요)';
+    els.letterStatus.style.color = sc.letterDone ? '#3E7A5A' : '';
+    updateTopbar();
+  }
+
+  function wireAct5() {
+    els.letterTo.addEventListener('input', function () { state.act5.to = els.letterTo.value; refreshAct5(); });
+    els.letterBody.addEventListener('input', function () { state.act5.body = els.letterBody.value; refreshAct5(); });
+    els.letterFrom.addEventListener('input', function () { state.act5.from = els.letterFrom.value; refreshAct5(); });
+    els.previewTabs.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.preview-tab') : null;
+      if (!b) return;
+      state.previewSide = b.getAttribute('data-side');
+      refreshAct5();
+    });
+    els.btnSavePng.addEventListener('click', function () { saveLetterPNG(); });
+    els.btnSubmit.addEventListener('click', function () { submitLetter(); });
+  }
+
+  /* ---------- Canvas로 완성 편지 PNG 만들기 ---------- */
+  function canvasRR(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
+    var paragraphs = String(text).split(/\n/);
+    var lines = [];
+    paragraphs.forEach(function (para) {
+      if (para === '') { lines.push(''); return; }
+      var cur = '';
+      for (var i = 0; i < para.length; i++) {
+        var ch = para[i];
+        var test = cur + ch;
+        if (ctx.measureText(test).width > maxW && cur !== '') { lines.push(cur); cur = ch; }
+        else { cur = test; }
+      }
+      lines.push(cur);
+    });
+    var shown = lines.slice(0, maxLines);
+    if (lines.length > maxLines) {
+      var last = shown[maxLines - 1] || '';
+      while (last.length && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      shown[maxLines - 1] = last + '…';
+    }
+    shown.forEach(function (line, i) { ctx.fillText(line, x, y + i * lineH); });
+    return shown.length;
+  }
+
+  function buildLetterPNG() {
+    return new Promise(function (resolve, reject) {
+      try {
+        var W = 1080, H = 1500;
+        var cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        var ctx = cv.getContext('2d');
+        var F_T = '"Jua", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+        var F_B = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+        var toRaw = (state.act5.to || '').trim();
+        var bodyRaw = (state.act5.body || '').trim();
+        var fromRaw = (state.act5.from || '').trim();
+        var rep = state.act3.rep;
+        var hasRep = !!(rep && state.act3.stamps[rep].notes.length > 0);
+        var d = new Date();
+        var dateStr = d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
+
+        ctx.fillStyle = '#FBF8F1';
+        ctx.fillRect(0, 0, W, H);
+        canvasRR(ctx, 36, 36, W - 72, H - 72, 34);
+        ctx.strokeStyle = '#E2D5BE'; ctx.lineWidth = 3; ctx.stroke();
+
+        ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#5B7A8F'; ctx.font = '700 24px ' + F_B;
+        ctx.fillText('S N O W F L A K E   M U S I C   P O S T', W / 2, 108);
+        ctx.fillStyle = '#263B4D'; ctx.font = '56px ' + F_T;
+        ctx.fillText('마음을 담은 음악 편지', W / 2, 178);
+        ctx.fillStyle = '#8A7A65'; ctx.font = '600 22px ' + F_B;
+        ctx.fillText((state.name || '') + (state.grade ? '  ·  ' + state.grade : '') + '  ·  ' + state.level, W / 2, 216);
+
+        var ex = 72, ey = 248, ew = W - 144, eh = 636;
+        ctx.save();
+        canvasRR(ctx, ex, ey, ew, eh, 22);
+        ctx.clip();
+        var band = 26, per = band * 4;
+        var g = ctx.createLinearGradient(ex, ey, ex + per * 0.7071, ey + per * 0.7071);
+        g.addColorStop(0, '#8C3B3B'); g.addColorStop(0.25, '#8C3B3B');
+        g.addColorStop(0.25, '#FFFFFF'); g.addColorStop(0.5, '#FFFFFF');
+        g.addColorStop(0.5, '#5B7A8F'); g.addColorStop(0.75, '#5B7A8F');
+        g.addColorStop(0.75, '#FFFFFF'); g.addColorStop(1, '#FFFFFF');
+        ctx.fillStyle = g;
+        ctx.fillRect(ex, ey, ew, eh);
+        ctx.restore();
+
+        var ix = ex + 26, iy = ey + 26, iw = ew - 52, ih = eh - 52;
+        canvasRR(ctx, ix, iy, iw, ih, 14);
+        ctx.fillStyle = '#FBF4E6'; ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#5B7A8F'; ctx.font = '700 22px ' + F_B;
+        ctx.fillText('보내는 사람', ix + 46, iy + 62);
+        ctx.fillStyle = '#263B4D'; ctx.font = '600 32px ' + F_B;
+        ctx.fillText(fromRaw || 'From.', ix + 46, iy + 112);
+        ctx.strokeStyle = '#D9C8AB'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(ix + 46, iy + 128); ctx.lineTo(ix + 440, iy + 128); ctx.stroke();
+        ctx.fillStyle = '#B3925A'; ctx.font = '700 17px ' + F_B;
+        ctx.fillText('S N O W F L A K E   M U S I C   P O S T', ix + 46, iy + 164);
+
+        var stampX = ix + iw - 292, stampY = iy + 30, stampW = 240, stampH = 180;
+
+        ctx.save();
+        ctx.strokeStyle = '#8C3B3B'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(ix + 100, iy + ih - 112, 50, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 1.6; ctx.setLineDash([5, 5]);
+        ctx.beginPath(); ctx.arc(ix + 100, iy + ih - 112, 40, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        var pcx = ix + 100, pcy = iy + ih - 112;
+        for (var a = 0; a < 3; a++) {
+          var ang = a * Math.PI / 3 + Math.PI / 6;
+          ctx.beginPath();
+          ctx.moveTo(pcx - Math.cos(ang) * 25, pcy - Math.sin(ang) * 25);
+          ctx.lineTo(pcx + Math.cos(ang) * 25, pcy + Math.sin(ang) * 25);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        var wx0 = ix + 164, wy0 = iy + ih - 152;
+        for (var k2 = 0; k2 < 5; k2++) {
+          ctx.moveTo(wx0, wy0 + k2 * 20);
+          ctx.bezierCurveTo(wx0 + 20, wy0 + k2 * 20 - 10, wx0 + 40, wy0 + k2 * 20 + 10, wx0 + 70, wy0 + k2 * 20);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#5B7A8F'; ctx.font = '700 22px ' + F_B;
+        ctx.fillText('받는 사람', ix + 300, iy + ih - 152);
+        ctx.fillStyle = '#263B4D'; ctx.font = '46px ' + F_T;
+        ctx.fillText(toRaw || 'To.', ix + 300, iy + ih - 94);
+        ctx.strokeStyle = '#D9C8AB'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(ix + 300, iy + ih - 74); ctx.lineTo(ix + iw - 46, iy + ih - 74); ctx.stroke();
+
+        ctx.textAlign = 'center'; ctx.fillStyle = '#263B4D'; ctx.font = '700 21px ' + F_B;
+        ctx.fillText('눈꽃 음악 우체국  ·  ANTO MUSIC ACADEMY', ex + ew / 2, iy + ih - 16);
+
+        var lx = 72, ly = ey + eh + 36, lw = W - 144, lh = H - ly - 76;
+        canvasRR(ctx, lx, ly, lw, lh, 22);
+        ctx.fillStyle = '#FFFDF8'; ctx.fill();
+        ctx.strokeStyle = '#E4D9C8'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#8C3B3B'; ctx.font = '700 24px ' + F_B;
+        ctx.fillText('마음을 담은 편지', lx + 46, ly + 60);
+        if (bodyRaw) {
+          ctx.fillStyle = '#263B4D'; ctx.font = '400 30px ' + F_B;
+          wrapCanvasText(ctx, bodyRaw, lx + 46, ly + 126, lw - 92, 48, 8);
+        } else {
+          ctx.fillStyle = '#B5A993'; ctx.font = '400 30px ' + F_B;
+          ctx.fillText('(편지 내용을 적지 않았어요)', lx + 46, ly + 126);
+        }
+        ctx.textAlign = 'right'; ctx.fillStyle = '#5B7A8F'; ctx.font = '600 22px ' + F_B;
+        ctx.fillText('From. ' + (fromRaw || state.name || '') + '   ·   ' + dateStr, lx + lw - 46, ly + lh - 34);
+
+        function finish() {
+          try { resolve(cv.toDataURL('image/png')); } catch (err) { reject(err); }
+        }
+        if (hasRep) {
+          var img = new Image();
+          img.onload = function () {
+            try { ctx.drawImage(img, stampX, stampY, stampW, stampH); } catch (e) {}
+            finish();
+          };
+          img.onerror = function () {
+            ctx.save();
+            ctx.strokeStyle = '#C9B491'; ctx.setLineDash([10, 8]); ctx.lineWidth = 2.5;
+            ctx.strokeRect(stampX, stampY, stampW, stampH);
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#B7A17C'; ctx.font = '700 22px ' + F_B; ctx.textAlign = 'center';
+            ctx.fillText('음악 우표', stampX + stampW / 2, stampY + stampH / 2);
+            ctx.restore();
+            finish();
+          };
+          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(exportStampSVG(rep));
+        } else {
+          ctx.save();
+          ctx.strokeStyle = '#C9B491'; ctx.setLineDash([10, 8]); ctx.lineWidth = 2.5;
+          ctx.strokeRect(stampX, stampY, stampW, stampH);
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#B7A17C'; ctx.textAlign = 'center';
+          ctx.font = '700 24px ' + F_B; ctx.fillText('음악 우표', stampX + stampW / 2, stampY + stampH / 2 - 6);
+          ctx.font = '600 19px ' + F_B; ctx.fillText('붙이는 곳', stampX + stampW / 2, stampY + stampH / 2 + 24);
+          ctx.restore();
+          finish();
+        }
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function safeFileName(s) {
+    return String(s || '편지').replace(/[\\/:*?"<>|\s]/g, '_');
+  }
+
+  function showImageModal(dataUrl) {
+    els.imgPreview.src = dataUrl;
+    els.imgDownload.href = dataUrl;
+    els.imgDownload.setAttribute('download', '눈꽃음악우체국_편지_' + safeFileName(state.name) + '.png');
+    els.imgOverlay.hidden = false;
+  }
+
+  function saveLetterPNG() {
+    if (!state) return;
+    var btn = els.btnSavePng;
+    if (btn.disabled) return;
+    btn.disabled = true;
+    var oldTxt = btn.textContent;
+    btn.textContent = '편지를 그리는 중…';
+    var wait = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    wait.then(buildLetterPNG).then(function (dataUrl) {
+      btn.disabled = false;
+      btn.textContent = oldTxt;
+      state.pngUrl = dataUrl;
+      showImageModal(dataUrl);
+      try {
+        var a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = '눈꽃음악우체국_편지_' + safeFileName(state.name) + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch (err) {}
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = oldTxt;
+      toast('이미지를 만드는 중에 문제가 생겼어요. 다시 시도해 주세요.');
+    });
+  }
+
+  /* ---------- 결과 제출 ---------- */
+  function buildPayload() {
+    var sc = calcScores();
+    return {
+      name: state.name.trim(),
+      level: state.level,
+      totalScore: sc.total,
+      maxScore: sc.max,
+      act1Score: sc.act1,
+      act2Score: sc.act2,
+      act3Done: sc.act3Done ? '완료' : '미완료',
+      act4Score: sc.act4,
+      deliveryRoute: sc.routeText,
+      letterDone: sc.letterDone ? '완료' : '미완료'
+    };
+  }
+
+  function sendPayload(payload) {
+    return fetch(CONFIG.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res;
+    });
+  }
+
+  function submitLetter() {
+    if (!state) return;
+    if (state.submitStatus === 'sending') return;
+    var payload = buildPayload();
+    if (state.submitStatus === 'success' && state.lastPayload && JSON.stringify(payload) === JSON.stringify(state.lastPayload)) {
+      showDone();
+      return;
+    }
+    state.lastPayload = payload;
+
+    if (!CONFIG.endpoint) {
+      state.submitStatus = 'local';
+      showDone();
+      return;
+    }
+    state.submitStatus = 'sending';
+    els.btnSubmit.disabled = true;
+    els.btnSubmit.textContent = '결과를 보내는 중…';
+    els.submitErr.hidden = true;
+    sendPayload(payload).then(function () {
+      state.submitStatus = 'success';
+      els.btnSubmit.disabled = false;
+      els.btnSubmit.textContent = '결과 제출하고 완료하기';
+      showDone();
+    }).catch(function () {
+      state.submitStatus = 'fail';
+      els.btnSubmit.disabled = false;
+      els.btnSubmit.textContent = '결과 제출하고 완료하기';
+      els.submitErr.hidden = false;
+      els.submitErr.textContent = '결과를 보내는 중에 문제가 생겼어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+      showDone();
+    });
+  }
+
+  function retrySubmit() {
+    if (!state || state.submitStatus === 'sending') return;
+    var payload = buildPayload();
+    state.lastPayload = payload;
+    state.submitStatus = 'sending';
+    renderDone();
+    sendPayload(payload).then(function () {
+      state.submitStatus = 'success';
+      renderDone();
+      toast('결과를 다시 보냈어요!');
+    }).catch(function () {
+      state.submitStatus = 'fail';
+      renderDone();
+      toast('아직 보내지 못했어요. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  /* ---------- 완료 화면 ---------- */
+  function showDone() {
+    setScreen('done');
+    renderDone();
+    window.scrollTo(0, 0);
+  }
+
+  function renderDone() {
+    if (!state) return;
+    var sc = calcScores();
+    var pct = sc.max ? Math.round(sc.total / sc.max * 100) : 0;
+    var r = 76;
+    var c = 2 * Math.PI * r;
+    var off = c * (1 - pct / 100);
+    var breakdown = [
+      { n: '01 음악 우편번호 해독', v: sc.act1 + ' / ' + sc.act1Max + '점', ok: sc.act1Done, sub: '' },
+      { n: '02 음악 우편물 분류', v: sc.act2 + ' / ' + sc.act2Max + '점', ok: sc.act2Done, sub: '' },
+      { n: '03 나만의 음악 우표', v: sc.act3Done ? '완료 ✓' : '미완료', ok: sc.act3Done, sub: sc.repLabel ? ('대표 우표: ' + sc.repLabel) : '' },
+      { n: '04 눈꽃 마을 우편 배달', v: sc.act4 + ' / ' + sc.act4Max + '점', ok: sc.act4Done, sub: sc.routeText ? ('배달 경로: ' + sc.routeText) : '배달 경로를 아직 정하지 않았어요.' },
+      { n: '05 마음을 담은 음악 편지', v: sc.letterDone ? '완료 ✓' : '미완료', ok: sc.letterDone, sub: '' }
+    ];
+    var listHtml = breakdown.map(function (b) {
+      return '<li><div><span class="bl-name">' + b.n + '</span>' + (b.sub ? '<span class="bl-sub">' + esc(b.sub) + '</span>' : '') + '</div>' +
+        '<span class="bl-val ' + (b.ok ? 'done' : 'miss') + '">' + b.v + '</span></li>';
+    }).join('');
+
+    var status = state.submitStatus;
+    var statusHtml;
+    if (status === 'success') {
+      statusHtml = '<div class="submit-card success">✅ 선생님 기록에 결과가 저장되었어요!</div>';
+    } else if (status === 'sending') {
+      statusHtml = '<div class="submit-card sending">⏳ 선생님 기록에 결과를 보내는 중이에요…</div>';
+    } else if (status === 'fail') {
+      statusHtml = '<div class="submit-card fail">⚠️ 결과를 기록에 보내지 못했어요. 인터넷 연결을 확인하고 다시 보내 주세요.<br><button type="button" class="btn btn-primary" id="btnRetrySubmit">결과 다시 보내기</button></div>';
+    } else {
+      statusHtml = '<div class="submit-card local">📮 선생님 기록함이 아직 연결되지 않아, 이 화면에만 결과를 보여 드려요. 결과를 선생님께 보여 주거나 아래 [결과 복사하기]로 복사해 주세요.</div>';
+    }
+
+    var subline = state.name + (state.grade ? ' · ' + state.grade : '') + ' · ' + state.level;
+    var otherLabel = state.level === 'EASY' ? 'HARD' : 'EASY';
+
+    els.doneBody.innerHTML =
+      '<div class="done-emoji">🎉</div>' +
+      '<h1 class="done-title">특강 완료!</h1>' +
+      '<div class="done-sub">' + esc(subline) + '</div>' +
+      '<div class="score-ring">' +
+        '<svg viewBox="0 0 172 172" aria-hidden="true"><circle class="ring-bg" cx="86" cy="86" r="' + r + '"/>' +
+        '<circle class="ring-fg" cx="86" cy="86" r="' + r + '" stroke-dasharray="' + fmt(c) + '" stroke-dashoffset="' + fmt(off) + '"/></svg>' +
+        '<div class="score-center"><b>' + sc.total + '</b><span>/ ' + sc.max + '점 · ' + pct + '%</span></div>' +
+      '</div>' +
+      '<ul class="break-list">' + listHtml + '</ul>' +
+      statusHtml +
+      '<div class="done-actions">' +
+        '<button type="button" class="btn btn-primary" id="btnAgain">처음부터 다시하기</button>' +
+        '<button type="button" class="btn btn-gold" id="btnOtherLevel">다른 난이도로 도전하기 (' + otherLabel + ')</button>' +
+        '<button type="button" class="btn btn-ghost" id="btnCopyResult">결과 복사하기</button>' +
+        '<button type="button" class="btn btn-ghost" id="btnBackLetter">편지 화면으로 돌아가기</button>' +
+      '</div>';
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+      ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
+      ta.style.fontSize = '16px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyResult(btn) {
+    var sc = calcScores();
+    var lines = [
+      '[눈꽃 음악 우체국] ' + state.name + (state.grade ? ' (' + state.grade + ')' : '') + ' · ' + state.level,
+      '총점: ' + sc.total + ' / ' + sc.max + '점',
+      '01 음악 우편번호 해독: ' + sc.act1 + ' / ' + sc.act1Max + '점',
+      '02 음악 우편물 분류: ' + sc.act2 + ' / ' + sc.act2Max + '점',
+      '03 나만의 음악 우표: ' + (sc.act3Done ? '완료' : '미완료'),
+      '04 눈꽃 마을 우편 배달: ' + sc.act4 + ' / ' + sc.act4Max + '점' + (sc.routeText ? ' (' + sc.routeText + ')' : ''),
+      '05 마음을 담은 음악 편지: ' + (sc.letterDone ? '완료' : '미완료')
+    ].join('\n');
+    function done(ok) {
+      if (ok) {
+        btn.textContent = '복사되었어요 ✓';
+        setTimeout(function () { if (btn && btn.parentNode) btn.textContent = '결과 복사하기'; }, 1800);
+      } else {
+        toast('복사하지 못했어요. 화면의 결과를 직접 보여 주세요.');
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines).then(function () { done(true); }).catch(function () { done(legacyCopy(lines)); });
+    } else {
+      done(legacyCopy(lines));
+    }
+  }
+
+  function switchLevelReset() {
+    if (!state) return;
+    var nm = state.name, gr = state.grade;
+    var newLevel = state.level === 'EASY' ? 'HARD' : 'EASY';
+    state = freshState(nm, gr, newLevel);
+    setScreen('app');
+    buildAllForState();
+    goAct(0);
+    toast(newLevel + ' 난이도로 도전해요!');
+  }
+
+  function resetToCover() {
+    state = null;
+    els.coverName.value = '';
+    els.coverGrade.value = '';
+    els.coverErr.hidden = true;
+    selectCoverLevel('EASY');
+    setScreen('cover');
+    window.scrollTo(0, 0);
+  }
+
+  function wireDone() {
+    els.screenDone.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      var id = b.id;
+      if (id === 'btnRetrySubmit') retrySubmit();
+      else if (id === 'btnCopyResult') copyResult(b);
+      else if (id === 'btnAgain') resetToCover();
+      else if (id === 'btnOtherLevel') switchLevelReset();
+      else if (id === 'btnBackLetter') { setScreen('app'); goAct(4); }
+    });
+  }
+
+  /* ---------- 상단/하단 바 이벤트 ---------- */
+  function wireNav() {
+    els.stepper.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.step-dot') : null;
+      if (!b) return;
+      goAct(parseInt(b.getAttribute('data-step'), 10));
+    });
+    els.btnPrev.addEventListener('click', function () {
+      if (state && state.current > 0) goAct(state.current - 1);
+    });
+    els.btnNext.addEventListener('click', function () {
+      if (!state) return;
+      if (state.current < 4) goAct(state.current + 1);
+      else submitLetter();
+    });
+  }
+
+  function wireModal() {
+    els.imgClose.addEventListener('click', function (e) { e.preventDefault(); els.imgOverlay.hidden = true; });
+    els.imgOverlay.addEventListener('click', function (e) { if (e.target === els.imgOverlay) els.imgOverlay.hidden = true; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (!els.padOverlay.hidden) closePad();
+        if (!els.imgOverlay.hidden) els.imgOverlay.hidden = true;
+      }
+    });
+  }
+
+  /* ==========================================================================
+     시작
+     ========================================================================== */
+  function init() {
+    cacheEls();
+    buildSnow();
+    initDecode();
+    wireCover();
+    wireNav();
+    wireAct1();
+    wireAct2();
+    wireAct3();
+    wireAct4();
+    wireAct5();
+    wireDone();
+    wireModal();
+    selectCoverLevel('EASY');
+    setScreen('cover');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
