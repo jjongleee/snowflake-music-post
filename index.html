@@ -2030,13 +2030,12 @@ textarea.field-input{height:auto;min-height:112px;padding:10px 14px;line-height:
       return;
     }
 
-    if (y > 172 || y < 20) { toast('오선지(줄) 위를 눌러 음표를 찍어 주세요.'); return; }
+    if (y > 184 || y < 18) { toast('오선지(줄) 위를 눌러 음표를 찍어 주세요.'); return; }
     var sp = 18, bottomY = 124;
     var bottomStep = def.clef === 'treble' ? 2 : -10;
     var step = Math.round((bottomY - y) / (sp / 2)) + bottomStep;
-    var tgt = def.targets[state.level];
-    var lo = Math.min.apply(null, tgt) - 2;
-    var hi = Math.max.apply(null, tgt) + 2;
+    var lo = bottomStep - 6;
+    var hi = bottomStep + 11;
     step = Math.max(lo, Math.min(hi, step));
     var slotW = (272 - 86) / 6;
     var slot = Math.floor((x - 86) / slotW);
